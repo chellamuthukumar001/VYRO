@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vyro — you built it. now vyro.</title>
+<meta name="description" content="An advanced multi-agent skill that turns any project directory, live website URL, or GitHub repo into a twenty-second, beat-synced launch video. Dual-engine. Postable everywhere." />
+<meta name="theme-color" content="#a8ff35" />
+<meta property="og:title" content="vyro — you built it. now vyro." />
+<meta property="og:description" content="Turn any project, live website, or GitHub repo into a twenty-second, beat-synced launch video with music, SFX, motion, optional voiceover, and share copy." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://chellamuthukumar001.github.io/VYRO/" />
+<meta property="og:image" content="https://chellamuthukumar001.github.io/VYRO/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="vyro — you built it. now vyro. Multi-agent launch video skill." />
+<meta property="og:site_name" content="vyro" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="vyro — you built it. now vyro." />
+<meta name="twitter:description" content="Turn any project, live website, or GitHub repo into a twenty-second, beat-synced launch video." />
+<meta name="twitter:image" content="https://chellamuthukumar001.github.io/VYRO/assets/og.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+<a class="skip-link" href="#main">skip to content</a>
+
+<header class="hero">
+  <div class="topbar">
+    <span class="mark">/vyro</span>
+    <a class="slim-pill" href="#slim">
+      <span class="slim-pill-tag">new</span>
+      <span class="slim-pill-text">/vyro-slim<span class="slim-pill-sep" aria-hidden="true"> · </span><span class="slim-pill-tagline">zero assets, same rules</span></span>
+      <svg class="slim-pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </a>
+    <nav aria-label="primary">
+      <a href="#tonelab">tone lab</a>
+      <a href="#features">features</a>
+      <a href="#install">install</a>
+      <a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+
+  <div class="hero-main">
+    <div class="hero-body">
+      <h1 class="hero-headline">you built it.<br/>now <span class="emph">vyro.</span></h1>
+      <p class="hero-sub">An advanced multi-agent skill that turns any project, live website, or repo into a <strong>twenty-second launch video</strong>. Dual-engine. Beat-synced music, 260 SFX, poster frame, share copy included.</p>
+    </div>
+
+    <aside class="hero-video" aria-label="live animated VYRO 20-second launch reel preview">
+      <audio id="hero-audio" src="assets/preview-beat.mp3" loop preload="metadata"></audio>
+      <div class="reel" id="hero-reel" data-scene="0">
+        <div class="reel-top">
+          <span class="rec">live reel</span>
+          <span class="reel-tc" id="reel-tc">00:00 / 00:20</span>
+        </div>
+
+        <div class="reel-scenes" aria-live="off">
+          <div class="reel-scene is-active" data-idx="0">
+            <span class="reel-kicker">01 · hook</span>
+            <p class="reel-big">Stop shipping<br/><em>silent</em><br/>screenshots.</p>
+            <span class="reel-sub">your app deserves 20s of motion.</span>
+          </div>
+          <div class="reel-scene" data-idx="1">
+            <span class="reel-kicker">02 · inspect</span>
+            <p class="reel-big">Code.<br/>Live URL.<br/><em>Repo.</em></p>
+            <span class="reel-sub">exact colors, fonts &amp; real UI flow.</span>
+          </div>
+          <div class="reel-scene" data-idx="2">
+            <span class="reel-kicker">03 · audio</span>
+            <p class="reel-big">5 tracks.<br/>260 SFX.<br/><em>-14 LUFS.</em></p>
+            <div class="reel-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span class="reel-sub">beat-locked cues + vo auto-ducking.</span>
+          </div>
+          <div class="reel-scene" data-idx="3">
+            <span class="reel-kicker">04 · qa gate</span>
+            <p class="reel-big">16:9 · 9:16<br/><em>1:1</em><br/>safe zones.</p>
+            <span class="reel-sub">wcag contrast + frame-0 poster baked.</span>
+          </div>
+          <div class="reel-scene" data-idx="4">
+            <span class="reel-kicker">05 · ship</span>
+            <p class="reel-big reel-brand">/vyro</p>
+            <span class="reel-chip">vyro.mp4 · ready</span>
+            <span class="reel-sub">github.com/chellamuthukumar001/VYRO</span>
+          </div>
+        </div>
+
+        <div class="reel-progress" aria-hidden="true"><span id="reel-bar"></span></div>
+      </div>
+
+      <div class="hero-controls">
+        <button id="hero-playback" class="hero-control hero-playback" type="button" aria-label="pause reel preview" title="pause reel preview" data-mode="pause">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+        </button>
+        <button id="hero-mute" class="hero-control hero-mute" type="button" aria-label="play preview music" aria-pressed="true">
+          <svg class="icon-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.59 3l2.7-2.7-1.41-1.42L15.17 10.6 12.46 7.88l-1.41 1.41 2.71 2.71-2.71 2.71 1.41 1.41 2.71-2.7 2.71 2.7 1.41-1.41-2.7-2.7z"/></svg>
+          <svg class="icon-sound" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm10.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0013.5 12zm-2.5-9v2.06A7 7 0 0117 12a7 7 0 01-6 6.92V21A9 9 0 0019 12 9 9 0 0011 3z"/></svg>
+          <span class="hero-mute-label">tap for sound</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="hero-foot" id="install">
+    <div class="install-stack">
+      <span class="install-label">claude code · includes /vyro-slim</span>
+      <pre class="install" aria-label="Claude Code install command"><button class="copy" type="button" data-copy="/plugin marketplace add chellamuthukumar001/VYRO&#10;/plugin install vyro@vyro">copy</button><code><span class="prompt">$</span> /plugin marketplace add chellamuthukumar001/VYRO
+<span class="prompt">$</span> /plugin install vyro@vyro</code></pre>
+      <span class="install-label">any other agent (cursor · codex · antigravity · opencode)</span>
+      <pre class="install" aria-label="any-agent install command"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro</code></pre>
+    </div>
+
+    <aside class="hlb" aria-labelledby="hlb-title">
+      <h2 class="hlb-title" id="hlb-title">two engines. <em>zero friction.</em></h2>
+      <p class="hlb-copy">Run <code>hyperframes</code> for Kokoro voiceover &amp; check gates, or <code>standalone</code> Chromium + FFmpeg with full bundled audio mastering.</p>
+      <a class="hlb-go" href="#features"><span>explore toolkit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <ul class="hlb-facts"><li>10 tones</li><li>260 sfx</li><li>-14 lufs</li></ul>
+    </aside>
+
+    <div class="hero-meta"><span class="dot" aria-hidden="true"></span>works with antigravity, claude, codex &amp; opencode · by <a href="https://github.com/chellamuthukumar001" target="_blank" rel="noopener">@chellamuthukumar001</a></div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Paper Band: /vyro-slim -->
+  <section class="slim" id="slim" aria-labelledby="slim-title">
+    <div class="slim-inner">
+      <div class="slim-copy">
+        <h2 class="slim-title" id="slim-title">
+          <span class="slim-name"><span class="slim-cmd">/vyro-slim</span><span class="slim-new">included</span></span>
+          <span class="slim-tagline">the same /vyro,<br/><em>rebuilt lean</em><br/>for frontier models.</span>
+        </h2>
+
+        <p class="slim-ask">
+          <span class="slim-ask-lead">Just tell your agent:</span>
+          <span class="slim-prompt"><span class="prompt" aria-hidden="true">&gt;</span> run /vyro on this.<span class="slim-caret" aria-hidden="true"></span></span>
+        </p>
+
+        <p class="slim-lede">One file, zero bundled assets, same creative laws. Built directly with whatever tools are already on your machine.</p>
+
+        <p class="slim-switch">Want bundled Ende.app music, 260 Kenney SFX, automated <code>audio_mixer.py</code>, <code>--voice</code>, or <code>--format all</code>? Pass <code>--full</code> or <code>--engine standalone</code> anytime.</p>
+
+        <div class="install-stack slim-install">
+          <span class="install-label">install just /vyro-slim</span>
+          <pre class="install" aria-label="/vyro-slim install command"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim</code></pre>
+          <p class="slim-update">Global Antigravity install: clone to <code>~/.gemini/config/skills/vyro</code>.</p>
+        </div>
+      </div>
+
+      <figure class="slim-media" aria-label="animated VYRO 5-step pipeline card">
+        <div class="slim-screen">
+          <div class="pipe-head">
+            <span class="pipe-dot"></span>
+            <span>vyro pipeline</span>
+            <span class="pipe-badge">20.0s @ 30fps</span>
+          </div>
+          <ol class="pipe-list" id="pipe-list">
+            <li class="is-on" data-step="0">
+              <span class="pipe-num">00</span>
+              <span class="pipe-body"><strong>preflight_check.py</strong><small>node · ffmpeg / imageio · assets</small></span>
+              <span class="pipe-state">ok</span>
+            </li>
+            <li data-step="1">
+              <span class="pipe-num">01</span>
+              <span class="pipe-body"><strong>inspect source</strong><small>local app · live url · github repo</small></span>
+              <span class="pipe-state">9/9</span>
+            </li>
+            <li data-step="2">
+              <span class="pipe-num">02</span>
+              <span class="pipe-body"><strong>vyro-plan.md</strong><small>hook · user flow · beat-grid cues</small></span>
+              <span class="pipe-state">20s</span>
+            </li>
+            <li data-step="3">
+              <span class="pipe-num">03</span>
+              <span class="pipe-body"><strong>compose &amp; master</strong><small>hyperframes or standalone + -14 lufs</small></span>
+              <span class="pipe-state">pass</span>
+            </li>
+            <li data-step="4">
+              <span class="pipe-num">04</span>
+              <span class="pipe-body"><strong>bake poster &amp; deliver</strong><small>frame-0 vyro.jpg · ffprobe · copy</small></span>
+              <span class="pipe-state">ship</span>
+            </li>
+          </ol>
+          <div class="pipe-foot">
+            <code>vyro.mp4</code>
+            <code>vyro.jpg</code>
+            <code>share-copy.txt</code>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Obsidian Band: Interactive Tone Lab + Feature Showcase -->
+  <section class="gallery" id="tonelab" aria-labelledby="tonelab-title">
+    <div class="gallery-head">
+      <div>
+        <p class="gallery-eyebrow">interactive preview · 10 tones · 3 aspect ratios</p>
+        <h2 class="gallery-title" id="tonelab-title">pick a vibe.<br/>see the <em>frame</em><br/>transform.</h2>
+      </div>
+      <p class="gallery-note">Switch between all 7 core tones and 3 bonus VYRO tones. Toggle vertical safe zones to preview Reels, TikTok &amp; Shorts guides.</p>
+    </div>
+
+    <div class="lab">
+      <div class="lab-controls">
+        <div class="lab-group">
+          <span class="lab-label">tone preset (10)</span>
+          <div class="tone-pills" id="tone-pills" role="group" aria-label="Choose a tone preset">
+            <button type="button" class="pill is-active" data-tone="default">default</button>
+            <button type="button" class="pill" data-tone="polished">polished</button>
+            <button type="button" class="pill" data-tone="yc-parody">yc-parody</button>
+            <button type="button" class="pill" data-tone="chaotic">chaotic</button>
+            <button type="button" class="pill" data-tone="deadpan">deadpan</button>
+            <button type="button" class="pill" data-tone="cinematic">cinematic</button>
+            <button type="button" class="pill" data-tone="app-store">app-store</button>
+            <button type="button" class="pill is-bonus" data-tone="editorial-tech">editorial-tech</button>
+            <button type="button" class="pill is-bonus" data-tone="retro-terminal">retro-terminal</button>
+            <button type="button" class="pill is-bonus" data-tone="kinetic-minimal">kinetic-minimal</button>
+          </div>
+        </div>
+
+        <div class="lab-row">
+          <div class="lab-group">
+            <span class="lab-label">format</span>
+            <div class="fmt-pills" id="fmt-pills" role="group" aria-label="Choose output aspect ratio">
+              <button type="button" class="pill is-active" data-fmt="landscape">16:9</button>
+              <button type="button" class="pill" data-fmt="vertical">9:16</button>
+              <button type="button" class="pill" data-fmt="square">1:1</button>
+            </div>
+          </div>
+          <label class="sz-toggle" id="sz-toggle-wrap">
+            <input type="checkbox" id="sz-toggle" />
+            <span>9:16 safe-zone guide</span>
+          </label>
+        </div>
+
+        <div class="lab-meta">
+          <p class="lab-desc" id="lab-desc">Playful, clean, postable. 4–5 scenes with comfortable breathing room.</p>
+          <pre class="install lab-cmd"><button class="copy" type="button" id="lab-copy-btn" data-copy="/vyro --tone default --format landscape">copy</button><code id="lab-cmd-text"><span class="prompt">$</span> /vyro --tone default --format landscape</code></pre>
+        </div>
+      </div>
+
+      <div class="lab-stage-wrap">
+        <div class="lab-stage" id="lab-stage" data-fmt="landscape" data-tone="default">
+          <span class="stage-eyebrow" id="stage-eyebrow">default · vol-1 · 120 bpm</span>
+          <p class="stage-headline" id="stage-headline">You built it.<br/>Now show it off.</p>
+          <span class="stage-sub" id="stage-sub">real UI · beat-synced · 20s</span>
+          <div class="stage-sz" id="stage-sz" aria-hidden="true">
+            <span class="stage-sz-top">top platform ui (0–250px)</span>
+            <span class="stage-sz-bottom">caption / audio bar (1536–1920px)</span>
+            <span class="stage-sz-right">icons</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-card Showcase -->
+    <div class="gallery-set" id="features" aria-labelledby="set-features">
+      <div class="set-head">
+        <h3 class="set-name" id="set-features"><span class="set-cmd">what ships inside</span><span class="set-tag">vyro v1.0 · mit</span></h3>
+        <p class="set-note">Exact parity with latent-spaces/brag, upgraded with standalone rendering, mastering &amp; verification.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-media feat-card feat-dual">
+            <div class="feat-chip-row"><span>hyperframes</span><span>+</span><span class="is-hi">standalone</span></div>
+            <p class="feat-big">two engines,<br/>one contract.</p>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">01</span><span class="card-name">dual-engine render</span><span class="cap-cat">engines</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media feat-card feat-audio">
+            <div class="mini-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="feat-big">5 tracks · 260 sfx<br/><em>-14 lufs</em> mastered.</p>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">02</span><span class="card-name">beat-sync &amp; audio_mixer.py</span><span class="cap-cat">audio</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media feat-card feat-url">
+            <div class="url-bar">https://your-product.com</div>
+            <p class="feat-big">local code, live url<br/>or github repo.</p>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">03</span><span class="card-name">multi-input inspect</span><span class="cap-cat">inputs</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media feat-card feat-fmt">
+            <div class="fmt-boxes" aria-hidden="true">
+              <span class="fb-16">16:9</span>
+              <span class="fb-9">9:16</span>
+              <span class="fb-1">1:1</span>
+            </div>
+            <p class="feat-big">--format all<br/>safe zones built in.</p>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">04</span><span class="card-name">batch formats &amp; captions</span><span class="cap-cat">export</span></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-media feat-card feat-qa">
+            <div class="qa-checks">
+              <span>✓ wcag aa</span>
+              <span>✓ oklch → srgb</span>
+              <span>✓ 0.3s/word floor</span>
+              <span>✓ zero pii</span>
+            </div>
+            <p class="feat-big">no blind renders.</p>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">05</span><span class="card-name">qa &amp; grounding gate</span><span class="cap-cat">quality</span></span>
+          </div>
+        </article>
+
+        <article class="card is-cta">
+          <div class="card-media">
+            <span class="cta-word">your<br/>video<br/>here</span>
+          </div>
+          <div class="card-cap">
+            <span class="cap-text"><span class="num">06</span><span class="card-name">vyro.mp4 + frame-0 poster</span><span class="cap-cat">install</span></span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- Automation scripts strip -->
+    <div class="gallery-set" aria-labelledby="set-scripts">
+      <div class="set-head">
+        <h3 class="set-name" id="set-scripts"><span class="set-cmd">scripts/ toolkit</span><span class="set-tag">stdlib + zero bloat</span></h3>
+        <p class="set-note">Every repetitive step from preflight to frame-0 poster verification is scripted and unit-tested.</p>
+      </div>
+      <div class="scripts-grid">
+        <div class="script-tile"><code>preflight_check.py</code><p>Audits node, ffmpeg, ffprobe, uv, playwright, hyperframes &amp; bundled assets.</p></div>
+        <div class="script-tile"><code>scaffold_run.py</code><p>Creates timestamped runs, copies tracks/cues, validates plan duration &amp; reading floor.</p></div>
+        <div class="script-tile"><code>analyze_music_cues.py</code><p>Librosa beat grid &amp; strong-cue intensity analyzer for any custom audio track.</p></div>
+        <div class="script-tile"><code>audio_mixer.py</code><p>Sample-accurate SFX, music fades, VO auto-ducking, limiter &amp; -14 LUFS loudnorm.</p></div>
+        <div class="script-tile"><code>poster_and_verify.py</code><p>Extracts best frame, bakes frame 0 atomically, verifies codecs/fps/frames via ffprobe.</p></div>
+        <div class="script-tile"><code>test_advanced_scripts.py</code><p>7/7 automated integrity &amp; regression tests covering manifests, scaffolding &amp; mixing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outro Band -->
+  <section class="outro" aria-labelledby="outro-title">
+    <div class="outro-inner">
+      <h2 class="outro-headline" id="outro-title">now go <em>vyro.</em></h2>
+      <div class="outro-grid">
+        <p class="outro-meta">works with google antigravity, claude code, codex cli, cursor, copilot, and opencode via built-in plugin manifests and auto-discovery links.</p>
+        <div class="outro-actions">
+          <div class="install-stack">
+            <span class="install-label">claude code</span>
+            <pre class="install"><button class="copy" type="button" data-copy="/plugin marketplace add chellamuthukumar001/VYRO&#10;/plugin install vyro@vyro">copy</button><code><span class="prompt">$</span> /plugin marketplace add chellamuthukumar001/VYRO
+<span class="prompt">$</span> /plugin install vyro@vyro</code></pre>
+            <span class="install-label">codex cli</span>
+            <pre class="install"><button class="copy" type="button" data-copy="codex plugin marketplace add chellamuthukumar001/VYRO&#10;codex plugin add vyro@vyro">copy</button><code><span class="prompt">$</span> codex plugin marketplace add chellamuthukumar001/VYRO
+<span class="prompt">$</span> codex plugin add vyro@vyro</code></pre>
+            <span class="install-label">any other agent</span>
+            <pre class="install"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro</code></pre>
+            <span class="install-label">just /vyro-slim</span>
+            <pre class="install"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="colophon">
+        <span><a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">github.com/chellamuthukumar001/VYRO</a> · mit license</span>
+        <span>based on <a href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener">latent-spaces/brag</a> · music: sascha ende, ende.app (cc by 4.0) · sfx: kenney (cc0)</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="main.js" defer></script>
+</body>
+</html>
