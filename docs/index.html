@@ -2,390 +2,863 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>vyro — you built it. now vyro.</title>
-<meta name="description" content="An advanced multi-agent skill that turns any project directory, live website URL, or GitHub repo into a twenty-second, beat-synced launch video. Dual-engine. Postable everywhere." />
-<meta name="theme-color" content="#a8ff35" />
-<meta property="og:title" content="vyro — you built it. now vyro." />
-<meta property="og:description" content="Turn any project, live website, or GitHub repo into a twenty-second, beat-synced launch video with music, SFX, motion, optional voiceover, and share copy." />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VYRO — Craft in Motion</title>
+<meta name="description" content="An advanced multi-agent video creation skill where a ribbon of live motion cards sweeps through space, then lands in a grid. Turn any project, live URL, or repo into a 20s launch video." />
+<meta name="theme-color" content="#0a0a0b" />
+<meta property="og:title" content="VYRO — Craft in Motion" />
+<meta property="og:description" content="An advanced multi-agent skill that turns any project, live website, or GitHub repo into a 20-second beat-synced launch video." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://chellamuthukumar001.github.io/VYRO/" />
 <meta property="og:image" content="https://chellamuthukumar001.github.io/VYRO/assets/og.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="vyro — you built it. now vyro. Multi-agent launch video skill." />
-<meta property="og:site_name" content="vyro" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="vyro — you built it. now vyro." />
-<meta name="twitter:description" content="Turn any project, live website, or GitHub repo into a twenty-second, beat-synced launch video." />
-<meta name="twitter:image" content="https://chellamuthukumar001.github.io/VYRO/assets/og.png" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&family=Geist+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0a0a0b;
+  --ink:#f4f1ea;
+  --mid:#8d8b86;
+  --line:rgba(244,241,234,.14);
+  --accent:#a8ff35;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{
+  font-family:'Inter Tight',system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+
+/* === 3D Ribbon Scroll Track === */
+#track{height:760vh;position:relative}
+.stage{
+  position:sticky;
+  top:0;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  background:var(--bg);
+}
+.hl{
+  position:absolute;
+  left:0;
+  right:0;
+  font-weight:400;
+  font-size:clamp(42px,6.9vw,136px);
+  line-height:1;
+  letter-spacing:-.055em;
+  white-space:nowrap;
+  text-align:center;
+  will-change:transform;
+  pointer-events:none;
+  z-index:1;
+}
+#l1{top:calc(50% - 1.02em)}
+#l2{top:calc(50% + .02em)}
+#l1 span,#l2 span{display:inline-block}
+
+#cap{
+  position:absolute;
+  left:50%;
+  top:calc(50% + clamp(68px,10.5vw,156px));
+  transform:translateX(-50%);
+  width:min(30em,88vw);
+  text-align:center;
+  font-size:clamp(10px,.78vw,13px);
+  font-weight:500;
+  line-height:1.45;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:var(--mid);
+  pointer-events:none;
+  z-index:1;
+}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:2}
+
+/* Architectural lines & glow */
+#glow{
+  position:absolute;left:0;right:0;top:0;height:42%;
+  background:linear-gradient(rgba(244,241,234,.095),rgba(244,241,234,0));
+  pointer-events:none;z-index:0;
+}
+#cross{
+  position:absolute;left:32px;right:32px;top:37.5%;height:1px;
+  background:var(--line);pointer-events:none;z-index:1;
+}
+#cross i{
+  position:absolute;left:50%;top:-.62em;margin-left:-.35em;
+  font:400 13px 'IBM Plex Mono',monospace;
+  color:var(--mid);background:var(--bg);padding:0 .35em;line-height:1.2;
+}
+#rule{
+  position:absolute;left:3.5vw;right:3.5vw;top:50%;height:1px;
+  background:var(--line);transform-origin:left;transform:scaleX(0);
+  pointer-events:none;z-index:1;
+}
+
+/* Header */
+.top{
+  position:absolute;left:32px;right:32px;top:26px;
+  display:flex;align-items:center;justify-content:flex-start;
+  pointer-events:none;z-index:5;
+}
+.logo{
+  display:flex;align-items:center;gap:9px;
+  font-size:19px;font-weight:600;letter-spacing:.1em;
+  text-decoration:none;pointer-events:auto;
+}
+.logo svg{width:22px;height:18px;fill:var(--ink)}
+#pager{
+  display:flex;margin:-26px 0 0 28px;pointer-events:auto;
+}
+#pager button{
+  display:grid;place-items:center;width:44px;height:50px;
+  border:1px solid var(--line);border-top:0;margin-left:-1px;
+  font:400 12px 'IBM Plex Mono',monospace;color:var(--mid);
+  transition:color .2s,background .2s;
+}
+#pager button:hover{color:var(--ink);background:rgba(244,241,234,.06)}
+
+#hint{
+  position:absolute;left:50%;top:33px;transform:translateX(-50%);
+  font:400 11.5px 'IBM Plex Mono',monospace;letter-spacing:.06em;
+  color:var(--ink);padding-bottom:6px;border-bottom:1px solid var(--line);
+  text-decoration:none;z-index:5;transition:border-color .2s;
+}
+#hint:hover{border-color:var(--ink)}
+
+.acts{margin-left:auto;display:flex;align-items:center;gap:7px;pointer-events:auto}
+.acts a,.acts button{
+  display:flex;align-items:center;gap:9px;height:32px;padding:0 15px;
+  border:1px solid rgba(244,241,234,.5);border-radius:99px;
+  color:var(--ink);text-decoration:none;
+  font-size:11.5px;font-weight:500;letter-spacing:.06em;
+  transition:background .2s,color .2s,border-color .2s;
+  white-space:nowrap;
+}
+.acts a:hover,.acts button:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.acts .is-on{background:var(--accent);color:#0a0a0b;border-color:var(--accent)}
+.acts .is-on:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.acts b{display:block;width:13px;height:7px;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+
+/* Footer inside sticky stage */
+.bot{
+  position:absolute;left:32px;right:32px;bottom:26px;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:end;
+  font-size:12.5px;line-height:1.35;pointer-events:none;z-index:5;
+}
+.bot p{color:var(--ink);max-width:24em;opacity:.9}
+.bot .mid{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.bot .mid s{text-decoration:none;color:var(--mid);margin:0 .85em}
+.bot .r{
+  justify-self:end;display:flex;gap:12px;align-items:center;
+  font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;
+  pointer-events:auto;text-decoration:none;transition:opacity .2s;
+}
+.bot .r:hover{opacity:.72}
+.bot .r:after{content:"";width:22px;height:1px;background:var(--ink)}
+
+/* Floating hover pill */
+#name{
+  position:absolute;left:0;top:0;
+  padding:6px 12px;background:var(--ink);color:var(--bg);
+  border-radius:99px;font-size:11.5px;font-weight:600;
+  letter-spacing:.03em;pointer-events:none;opacity:0;
+  transition:opacity .15s;white-space:nowrap;z-index:9;
+}
+
+/* Progress rail on right edge */
+#prog{
+  position:fixed;right:12px;top:50%;transform:translateY(-50%);
+  width:2px;height:88px;background:var(--line);z-index:10;pointer-events:none;
+}
+#prog span{
+  display:block;width:100%;height:0%;background:var(--accent);
+}
+
+/* === Minimal Architectural Below-the-Fold Sheet === */
+.sheet{
+  position:relative;
+  background:var(--bg);
+  border-top:1px solid var(--line);
+  padding:clamp(72px,9vw,140px) clamp(24px,4vw,56px) 48px;
+  z-index:3;
+}
+.sheet-inner{max-width:1360px;margin:0 auto;display:grid;gap:clamp(56px,7vw,96px)}
+.sec-head{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;
+  gap:16px 32px;padding-bottom:24px;border-bottom:1px solid var(--line);
+}
+.sec-eyebrow{
+  font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--mid);margin-bottom:12px;
+}
+.sec-title{
+  font-size:clamp(34px,5vw,76px);font-weight:400;
+  line-height:.95;letter-spacing:-.045em;
+}
+.sec-title em{font-style:italic;color:var(--accent)}
+.sec-note{max-width:38ch;font-size:14px;line-height:1.5;color:var(--mid)}
+
+/* Install grid */
+.install-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.icard{
+  background:var(--bg);padding:26px 26px 24px;
+  display:grid;gap:14px;align-content:start;
+}
+.icard-top{
+  display:flex;justify-content:space-between;align-items:center;
+  font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--mid);
+}
+.icard-top span.tag{color:var(--accent)}
+.cmd-box{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:14px;
+  padding:14px 14px 14px 16px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#111113;
+  font:400 12.5px/1.6 'IBM Plex Mono',monospace;
+}
+.cmd-box code{
+  order:1;
+  display:block;
+  min-width:0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:var(--ink);
+}
+.cmd-box .p{color:var(--accent)}
+.copy{
+  order:2;
+  flex:0 0 auto;
+  align-self:start;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-radius:99px;
+  font:500 10px 'IBM Plex Mono',monospace;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mid);
+  background:var(--bg);
+  transition:all .18s;
+  white-space:nowrap;
+}
+.copy:hover{color:var(--ink);border-color:var(--ink)}
+.copy[data-state="copied"]{background:var(--accent);color:#0a0a0b;border-color:var(--accent)}
+
+/* Toolkit index */
+.kit{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);
+}
+.kit-item{
+  background:var(--bg);padding:22px 24px;display:grid;gap:8px;
+}
+.kit-item code{font:500 13px 'IBM Plex Mono',monospace;color:var(--ink)}
+.kit-item p{font-size:13.5px;line-height:1.45;color:var(--mid)}
+
+/* Colophon */
+.colo{
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;
+  padding-top:24px;border-top:1px solid var(--line);
+  font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.04em;color:var(--mid);
+}
+.colo a{text-decoration:none;border-bottom:1px solid rgba(244,241,234,.25);padding-bottom:1px}
+.colo a:hover{color:var(--ink);border-color:var(--ink)}
+
+/* Modal for card inspection */
+#modal{
+  position:fixed;inset:0;display:none;place-items:center;
+  background:rgba(6,6,8,.78);backdrop-filter:blur(10px);
+  z-index:20;padding:24px;
+}
+#modal.is-open{display:grid}
+.m-box{
+  width:100%;max-width:560px;background:#111113;
+  border:1px solid var(--line);border-radius:14px;padding:28px;
+  display:grid;gap:16px;
+}
+.m-top{display:flex;justify-content:space-between;align-items:center}
+.m-kicker{font:400 11px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.m-close{padding:5px 12px;border:1px solid var(--line);border-radius:99px;font:400 11px 'IBM Plex Mono',monospace}
+.m-close:hover{background:var(--ink);color:var(--bg)}
+.m-title{font-size:32px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.m-desc{font-size:15px;line-height:1.5;color:var(--mid)}
+
+@media (max-width:760px){
+  .top{left:18px;right:18px;top:18px}
+  .bot{left:18px;right:18px;bottom:18px;grid-template-columns:1fr auto}
+  .bot .mid,#hint,#pager,#prog{display:none}
+  .bot p{max-width:17em;font-size:11px}
+  .install-grid,.kit{grid-template-columns:1fr}
+  .acts a,.acts button{padding:0 11px;font-size:10.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">skip to content</a>
 
-<header class="hero">
-  <div class="topbar">
-    <span class="mark">/vyro</span>
-    <a class="slim-pill" href="#slim">
-      <span class="slim-pill-tag">new</span>
-      <span class="slim-pill-text">/vyro-slim<span class="slim-pill-sep" aria-hidden="true"> · </span><span class="slim-pill-tagline">zero assets, same rules</span></span>
-      <svg class="slim-pill-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-    </a>
-    <nav aria-label="primary">
-      <a href="#tonelab">tone lab</a>
-      <a href="#features">features</a>
-      <a href="#install">install</a>
-      <a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">github</a>
-    </nav>
-  </div>
+<div id="prog" aria-hidden="true"><span id="prog-bar"></span></div>
 
-  <div class="hero-main">
-    <div class="hero-body">
-      <h1 class="hero-headline">you built it.<br/>now <span class="emph">vyro.</span></h1>
-      <p class="hero-sub">An advanced multi-agent skill that turns any project, live website, or repo into a <strong>twenty-second launch video</strong>. Dual-engine. Beat-synced music, 260 SFX, poster frame, share copy included.</p>
-    </div>
+<div id="track">
+  <main class="stage" id="stage">
+    <h1 aria-label="VYRO — Built in motion">
+      <div class="hl" id="l1" aria-hidden="true"><span>BUILT IN</span></div>
+      <div class="hl" id="l2" aria-hidden="true"><span>MOTION</span></div>
+    </h1>
+    <div id="cap">An agent skill that turns code, live URLs &amp; repos into 20-second launch videos.</div>
+    <div id="glow" aria-hidden="true"></div>
+    <div id="cross" aria-hidden="true"><i>+</i></div>
+    <div id="rule" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="3D ribbon of live VYRO launch video capability cards"></canvas>
 
-    <aside class="hero-video" aria-label="live animated VYRO 20-second launch reel preview">
-      <audio id="hero-audio" src="assets/preview-beat.mp3" loop preload="metadata"></audio>
-      <div class="reel" id="hero-reel" data-scene="0">
-        <div class="reel-top">
-          <span class="rec">live reel</span>
-          <span class="reel-tc" id="reel-tc">00:00 / 00:20</span>
-        </div>
+    <a id="hint" href="#install">INSTALL VYRO &nbsp;→</a>
 
-        <div class="reel-scenes" aria-live="off">
-          <div class="reel-scene is-active" data-idx="0">
-            <span class="reel-kicker">01 · hook</span>
-            <p class="reel-big">Stop shipping<br/><em>silent</em><br/>screenshots.</p>
-            <span class="reel-sub">your app deserves 20s of motion.</span>
-          </div>
-          <div class="reel-scene" data-idx="1">
-            <span class="reel-kicker">02 · inspect</span>
-            <p class="reel-big">Code.<br/>Live URL.<br/><em>Repo.</em></p>
-            <span class="reel-sub">exact colors, fonts &amp; real UI flow.</span>
-          </div>
-          <div class="reel-scene" data-idx="2">
-            <span class="reel-kicker">03 · audio</span>
-            <p class="reel-big">5 tracks.<br/>260 SFX.<br/><em>-14 LUFS.</em></p>
-            <div class="reel-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <span class="reel-sub">beat-locked cues + vo auto-ducking.</span>
-          </div>
-          <div class="reel-scene" data-idx="3">
-            <span class="reel-kicker">04 · qa gate</span>
-            <p class="reel-big">16:9 · 9:16<br/><em>1:1</em><br/>safe zones.</p>
-            <span class="reel-sub">wcag contrast + frame-0 poster baked.</span>
-          </div>
-          <div class="reel-scene" data-idx="4">
-            <span class="reel-kicker">05 · ship</span>
-            <p class="reel-big reel-brand">/vyro</p>
-            <span class="reel-chip">vyro.mp4 · ready</span>
-            <span class="reel-sub">github.com/chellamuthukumar001/VYRO</span>
-          </div>
-        </div>
-
-        <div class="reel-progress" aria-hidden="true"><span id="reel-bar"></span></div>
+    <header class="top">
+      <a class="logo" href="#track" aria-label="VYRO Home">
+        <svg viewBox="0 0 22 18" aria-hidden="true"><path d="M0 0h5.6L11 11.4 16.4 0H22L13.6 18H8.4z"/></svg>VYRO
+      </a>
+      <div id="pager" aria-label="Scroll checkpoints">
+        <button type="button" id="pg-prev" aria-label="Previous section">←</button>
+        <button type="button" id="pg-next" aria-label="Next section">→</button>
       </div>
+      <nav class="acts" aria-label="primary">
+        <button type="button" id="snd-btn" aria-pressed="false"><i></i>SOUND</button>
+        <a href="#install">INSTALL</a>
+        <a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">GITHUB<b></b></a>
+      </nav>
+    </header>
 
-      <div class="hero-controls">
-        <button id="hero-playback" class="hero-control hero-playback" type="button" aria-label="pause reel preview" title="pause reel preview" data-mode="pause">
-          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
-        </button>
-        <button id="hero-mute" class="hero-control hero-mute" type="button" aria-label="play preview music" aria-pressed="true">
-          <svg class="icon-muted" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.59 3l2.7-2.7-1.41-1.42L15.17 10.6 12.46 7.88l-1.41 1.41 2.71 2.71-2.71 2.71 1.41 1.41 2.71-2.7 2.71 2.7 1.41-1.41-2.7-2.7z"/></svg>
-          <svg class="icon-sound" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm10.5 3a4.5 4.5 0 00-2.5-4.03v8.05A4.5 4.5 0 0013.5 12zm-2.5-9v2.06A7 7 0 0117 12a7 7 0 01-6 6.92V21A9 9 0 0019 12 9 9 0 0011 3z"/></svg>
-          <span class="hero-mute-label">tap for sound</span>
-        </button>
-      </div>
-    </aside>
-  </div>
+    <footer class="bot">
+      <p>Dual-engine launch videos, beat-synced audio mastering and automated QA — shipped as one multi-agent skill.</p>
+      <div class="mid">CODE<s>/</s>LIVE URL<s>/</s>MUSIC<s>/</s>SFX</div>
+      <a class="r" href="#install" id="scroll-cta">SCROLL TO LAND</a>
+    </footer>
+    <div id="name" aria-hidden="true"></div>
+  </main>
+</div>
 
-  <div class="hero-foot" id="install">
-    <div class="install-stack">
-      <span class="install-label">claude code · includes /vyro-slim</span>
-      <pre class="install" aria-label="Claude Code install command"><button class="copy" type="button" data-copy="/plugin marketplace add chellamuthukumar001/VYRO&#10;/plugin install vyro@vyro">copy</button><code><span class="prompt">$</span> /plugin marketplace add chellamuthukumar001/VYRO
-<span class="prompt">$</span> /plugin install vyro@vyro</code></pre>
-      <span class="install-label">any other agent (cursor · codex · antigravity · opencode)</span>
-      <pre class="install" aria-label="any-agent install command"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro</code></pre>
-    </div>
+<audio id="bg-audio" src="assets/preview-beat.mp3" loop preload="metadata"></audio>
 
-    <aside class="hlb" aria-labelledby="hlb-title">
-      <h2 class="hlb-title" id="hlb-title">two engines. <em>zero friction.</em></h2>
-      <p class="hlb-copy">Run <code>hyperframes</code> for Kokoro voiceover &amp; check gates, or <code>standalone</code> Chromium + FFmpeg with full bundled audio mastering.</p>
-      <a class="hlb-go" href="#features"><span>explore toolkit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <ul class="hlb-facts"><li>10 tones</li><li>260 sfx</li><li>-14 lufs</li></ul>
-    </aside>
-
-    <div class="hero-meta"><span class="dot" aria-hidden="true"></span>works with antigravity, claude, codex &amp; opencode · by <a href="https://github.com/chellamuthukumar001" target="_blank" rel="noopener">@chellamuthukumar001</a></div>
-  </div>
-</header>
-
-<main id="main">
-  <!-- Paper Band: /vyro-slim -->
-  <section class="slim" id="slim" aria-labelledby="slim-title">
-    <div class="slim-inner">
-      <div class="slim-copy">
-        <h2 class="slim-title" id="slim-title">
-          <span class="slim-name"><span class="slim-cmd">/vyro-slim</span><span class="slim-new">included</span></span>
-          <span class="slim-tagline">the same /vyro,<br/><em>rebuilt lean</em><br/>for frontier models.</span>
-        </h2>
-
-        <p class="slim-ask">
-          <span class="slim-ask-lead">Just tell your agent:</span>
-          <span class="slim-prompt"><span class="prompt" aria-hidden="true">&gt;</span> run /vyro on this.<span class="slim-caret" aria-hidden="true"></span></span>
-        </p>
-
-        <p class="slim-lede">One file, zero bundled assets, same creative laws. Built directly with whatever tools are already on your machine.</p>
-
-        <p class="slim-switch">Want bundled Ende.app music, 260 Kenney SFX, automated <code>audio_mixer.py</code>, <code>--voice</code>, or <code>--format all</code>? Pass <code>--full</code> or <code>--engine standalone</code> anytime.</p>
-
-        <div class="install-stack slim-install">
-          <span class="install-label">install just /vyro-slim</span>
-          <pre class="install" aria-label="/vyro-slim install command"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim</code></pre>
-          <p class="slim-update">Global Antigravity install: clone to <code>~/.gemini/config/skills/vyro</code>.</p>
-        </div>
-      </div>
-
-      <figure class="slim-media" aria-label="animated VYRO 5-step pipeline card">
-        <div class="slim-screen">
-          <div class="pipe-head">
-            <span class="pipe-dot"></span>
-            <span>vyro pipeline</span>
-            <span class="pipe-badge">20.0s @ 30fps</span>
-          </div>
-          <ol class="pipe-list" id="pipe-list">
-            <li class="is-on" data-step="0">
-              <span class="pipe-num">00</span>
-              <span class="pipe-body"><strong>preflight_check.py</strong><small>node · ffmpeg / imageio · assets</small></span>
-              <span class="pipe-state">ok</span>
-            </li>
-            <li data-step="1">
-              <span class="pipe-num">01</span>
-              <span class="pipe-body"><strong>inspect source</strong><small>local app · live url · github repo</small></span>
-              <span class="pipe-state">9/9</span>
-            </li>
-            <li data-step="2">
-              <span class="pipe-num">02</span>
-              <span class="pipe-body"><strong>vyro-plan.md</strong><small>hook · user flow · beat-grid cues</small></span>
-              <span class="pipe-state">20s</span>
-            </li>
-            <li data-step="3">
-              <span class="pipe-num">03</span>
-              <span class="pipe-body"><strong>compose &amp; master</strong><small>hyperframes or standalone + -14 lufs</small></span>
-              <span class="pipe-state">pass</span>
-            </li>
-            <li data-step="4">
-              <span class="pipe-num">04</span>
-              <span class="pipe-body"><strong>bake poster &amp; deliver</strong><small>frame-0 vyro.jpg · ffprobe · copy</small></span>
-              <span class="pipe-state">ship</span>
-            </li>
-          </ol>
-          <div class="pipe-foot">
-            <code>vyro.mp4</code>
-            <code>vyro.jpg</code>
-            <code>share-copy.txt</code>
-          </div>
-        </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Obsidian Band: Interactive Tone Lab + Feature Showcase -->
-  <section class="gallery" id="tonelab" aria-labelledby="tonelab-title">
-    <div class="gallery-head">
+<section class="sheet" id="install" aria-labelledby="install-title">
+  <div class="sheet-inner">
+    <div class="sec-head">
       <div>
-        <p class="gallery-eyebrow">interactive preview · 10 tones · 3 aspect ratios</p>
-        <h2 class="gallery-title" id="tonelab-title">pick a vibe.<br/>see the <em>frame</em><br/>transform.</h2>
+        <p class="sec-eyebrow">multi-agent skill · v1.0.0 · mit</p>
+        <h2 class="sec-title" id="install-title">one command.<br/><em>ready to roll.</em></h2>
       </div>
-      <p class="gallery-note">Switch between all 7 core tones and 3 bonus VYRO tones. Toggle vertical safe zones to preview Reels, TikTok &amp; Shorts guides.</p>
+      <p class="sec-note">Ships with <code>/vyro</code> (Hyperframes + Standalone engines, 5 Ende.app tracks, 260 Kenney/Keyboard SFX, 10 tones) and <code>/vyro-slim</code> (zero-asset single-file mode).</p>
     </div>
 
-    <div class="lab">
-      <div class="lab-controls">
-        <div class="lab-group">
-          <span class="lab-label">tone preset (10)</span>
-          <div class="tone-pills" id="tone-pills" role="group" aria-label="Choose a tone preset">
-            <button type="button" class="pill is-active" data-tone="default">default</button>
-            <button type="button" class="pill" data-tone="polished">polished</button>
-            <button type="button" class="pill" data-tone="yc-parody">yc-parody</button>
-            <button type="button" class="pill" data-tone="chaotic">chaotic</button>
-            <button type="button" class="pill" data-tone="deadpan">deadpan</button>
-            <button type="button" class="pill" data-tone="cinematic">cinematic</button>
-            <button type="button" class="pill" data-tone="app-store">app-store</button>
-            <button type="button" class="pill is-bonus" data-tone="editorial-tech">editorial-tech</button>
-            <button type="button" class="pill is-bonus" data-tone="retro-terminal">retro-terminal</button>
-            <button type="button" class="pill is-bonus" data-tone="kinetic-minimal">kinetic-minimal</button>
-          </div>
-        </div>
+    <div class="install-grid">
+      <article class="icard">
+        <div class="icard-top"><span>Claude Code</span><span class="tag">includes /vyro-slim</span></div>
+        <pre class="cmd-box"><button class="copy" type="button" data-copy="/plugin marketplace add chellamuthukumar001/VYRO&#10;/plugin install vyro@vyro">copy</button><code><span class="p">$</span> /plugin marketplace add chellamuthukumar001/VYRO
+<span class="p">$</span> /plugin install vyro@vyro</code></pre>
+      </article>
 
-        <div class="lab-row">
-          <div class="lab-group">
-            <span class="lab-label">format</span>
-            <div class="fmt-pills" id="fmt-pills" role="group" aria-label="Choose output aspect ratio">
-              <button type="button" class="pill is-active" data-fmt="landscape">16:9</button>
-              <button type="button" class="pill" data-fmt="vertical">9:16</button>
-              <button type="button" class="pill" data-fmt="square">1:1</button>
-            </div>
-          </div>
-          <label class="sz-toggle" id="sz-toggle-wrap">
-            <input type="checkbox" id="sz-toggle" />
-            <span>9:16 safe-zone guide</span>
-          </label>
-        </div>
+      <article class="icard">
+        <div class="icard-top"><span>Codex CLI</span><span class="tag">plugin marketplace</span></div>
+        <pre class="cmd-box"><button class="copy" type="button" data-copy="codex plugin marketplace add chellamuthukumar001/VYRO&#10;codex plugin add vyro@vyro">copy</button><code><span class="p">$</span> codex plugin marketplace add chellamuthukumar001/VYRO
+<span class="p">$</span> codex plugin add vyro@vyro</code></pre>
+      </article>
 
-        <div class="lab-meta">
-          <p class="lab-desc" id="lab-desc">Playful, clean, postable. 4–5 scenes with comfortable breathing room.</p>
-          <pre class="install lab-cmd"><button class="copy" type="button" id="lab-copy-btn" data-copy="/vyro --tone default --format landscape">copy</button><code id="lab-cmd-text"><span class="prompt">$</span> /vyro --tone default --format landscape</code></pre>
+      <article class="icard">
+        <div class="icard-top"><span>Cursor · Copilot · Gemini CLI · opencode</span><span class="tag">skills cli</span></div>
+        <pre class="cmd-box"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro">copy</button><code><span class="p">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro</code></pre>
+      </article>
+
+      <article class="icard">
+        <div class="icard-top"><span>Google Antigravity (Windows / macOS / Linux)</span><span class="tag">auto-discovery</span></div>
+        <pre class="cmd-box"><button class="copy" type="button" data-copy="git clone https://github.com/chellamuthukumar001/VYRO.git ~/.gemini/config/skills/vyro">copy</button><code><span class="p">$</span> git clone https://github.com/chellamuthukumar001/VYRO.git ~/.gemini/config/skills/vyro</code></pre>
+      </article>
+    </div>
+
+    <div>
+      <div class="sec-head" style="margin-bottom:0;border-bottom:0;padding-bottom:20px">
+        <div>
+          <p class="sec-eyebrow">skills/vyro/scripts/</p>
+          <h3 class="sec-title" style="font-size:clamp(26px,3.2vw,44px)">automation toolkit</h3>
         </div>
+        <p class="sec-note">Zero-bloat Python stdlib scripts powering preflight checks, audio mastering, safe zones, and frame-0 verification.</p>
       </div>
-
-      <div class="lab-stage-wrap">
-        <div class="lab-stage" id="lab-stage" data-fmt="landscape" data-tone="default">
-          <span class="stage-eyebrow" id="stage-eyebrow">default · vol-1 · 120 bpm</span>
-          <p class="stage-headline" id="stage-headline">You built it.<br/>Now show it off.</p>
-          <span class="stage-sub" id="stage-sub">real UI · beat-synced · 20s</span>
-          <div class="stage-sz" id="stage-sz" aria-hidden="true">
-            <span class="stage-sz-top">top platform ui (0–250px)</span>
-            <span class="stage-sz-bottom">caption / audio bar (1536–1920px)</span>
-            <span class="stage-sz-right">icons</span>
-          </div>
-        </div>
+      <div class="kit">
+        <div class="kit-item"><code>preflight_check.py</code><p>Audits node, ffmpeg/imageio_ffmpeg, ffprobe, uv, playwright, hyperframes &amp; bundled assets.</p></div>
+        <div class="kit-item"><code>scaffold_run.py</code><p>Creates timestamped output runs, copies music/cues, and validates duration &amp; reading floors.</p></div>
+        <div class="kit-item"><code>analyze_music_cues.py</code><p>Librosa beat grid and strong-cue intensity analyzer for any custom audio track.</p></div>
+        <div class="kit-item"><code>audio_mixer.py</code><p>Sample-accurate SFX placement, music fades, VO auto-ducking, limiter &amp; -14 LUFS loudnorm.</p></div>
+        <div class="kit-item"><code>poster_and_verify.py</code><p>Extracts settled poster, bakes frame 0 atomically, verifies codecs/fps/frames via ffprobe.</p></div>
+        <div class="kit-item"><code>test_advanced_scripts.py</code><p>7/7 automated unit tests covering manifests, scaffolding, plan validation &amp; mixing.</p></div>
       </div>
     </div>
 
-    <!-- 6-card Showcase -->
-    <div class="gallery-set" id="features" aria-labelledby="set-features">
-      <div class="set-head">
-        <h3 class="set-name" id="set-features"><span class="set-cmd">what ships inside</span><span class="set-tag">vyro v1.0 · mit</span></h3>
-        <p class="set-note">Exact parity with latent-spaces/brag, upgraded with standalone rendering, mastering &amp; verification.</p>
-      </div>
+    <footer class="colo">
+      <span><a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">github.com/chellamuthukumar001/VYRO</a> · MIT License</span>
+      <span>based on <a href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener">latent-spaces/brag</a> · music: sascha ende, ende.app (cc by 4.0) · sfx: kenney (cc0)</span>
+    </footer>
+  </div>
+</section>
 
-      <div class="grid grid-3">
-        <article class="card">
-          <div class="card-media feat-card feat-dual">
-            <div class="feat-chip-row"><span>hyperframes</span><span>+</span><span class="is-hi">standalone</span></div>
-            <p class="feat-big">two engines,<br/>one contract.</p>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">01</span><span class="card-name">dual-engine render</span><span class="cap-cat">engines</span></span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media feat-card feat-audio">
-            <div class="mini-bars" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <p class="feat-big">5 tracks · 260 sfx<br/><em>-14 lufs</em> mastered.</p>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">02</span><span class="card-name">beat-sync &amp; audio_mixer.py</span><span class="cap-cat">audio</span></span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media feat-card feat-url">
-            <div class="url-bar">https://your-product.com</div>
-            <p class="feat-big">local code, live url<br/>or github repo.</p>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">03</span><span class="card-name">multi-input inspect</span><span class="cap-cat">inputs</span></span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media feat-card feat-fmt">
-            <div class="fmt-boxes" aria-hidden="true">
-              <span class="fb-16">16:9</span>
-              <span class="fb-9">9:16</span>
-              <span class="fb-1">1:1</span>
-            </div>
-            <p class="feat-big">--format all<br/>safe zones built in.</p>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">04</span><span class="card-name">batch formats &amp; captions</span><span class="cap-cat">export</span></span>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media feat-card feat-qa">
-            <div class="qa-checks">
-              <span>✓ wcag aa</span>
-              <span>✓ oklch → srgb</span>
-              <span>✓ 0.3s/word floor</span>
-              <span>✓ zero pii</span>
-            </div>
-            <p class="feat-big">no blind renders.</p>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">05</span><span class="card-name">qa &amp; grounding gate</span><span class="cap-cat">quality</span></span>
-          </div>
-        </article>
-
-        <article class="card is-cta">
-          <div class="card-media">
-            <span class="cta-word">your<br/>video<br/>here</span>
-          </div>
-          <div class="card-cap">
-            <span class="cap-text"><span class="num">06</span><span class="card-name">vyro.mp4 + frame-0 poster</span><span class="cap-cat">install</span></span>
-          </div>
-        </article>
-      </div>
+<!-- Card inspection modal -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="m-box">
+    <div class="m-top">
+      <span class="m-kicker" id="m-kicker">01 · vyro</span>
+      <button type="button" class="m-close" id="m-close">close</button>
     </div>
+    <h3 class="m-title" id="m-title">Title</h3>
+    <p class="m-desc" id="m-desc">Description</p>
+    <pre class="cmd-box"><button class="copy" type="button" id="m-copy" data-copy="/vyro">copy</button><code id="m-cmd"><span class="p">$</span> /vyro</code></pre>
+  </div>
+</div>
 
-    <!-- Automation scripts strip -->
-    <div class="gallery-set" aria-labelledby="set-scripts">
-      <div class="set-head">
-        <h3 class="set-name" id="set-scripts"><span class="set-cmd">scripts/ toolkit</span><span class="set-tag">stdlib + zero bloat</span></h3>
-        <p class="set-note">Every repetitive step from preflight to frame-0 poster verification is scripted and unit-tested.</p>
-      </div>
-      <div class="scripts-grid">
-        <div class="script-tile"><code>preflight_check.py</code><p>Audits node, ffmpeg, ffprobe, uv, playwright, hyperframes &amp; bundled assets.</p></div>
-        <div class="script-tile"><code>scaffold_run.py</code><p>Creates timestamped runs, copies tracks/cues, validates plan duration &amp; reading floor.</p></div>
-        <div class="script-tile"><code>analyze_music_cues.py</code><p>Librosa beat grid &amp; strong-cue intensity analyzer for any custom audio track.</p></div>
-        <div class="script-tile"><code>audio_mixer.py</code><p>Sample-accurate SFX, music fades, VO auto-ducking, limiter &amp; -14 LUFS loudnorm.</p></div>
-        <div class="script-tile"><code>poster_and_verify.py</code><p>Extracts best frame, bakes frame 0 atomically, verifies codecs/fps/frames via ffprobe.</p></div>
-        <div class="script-tile"><code>test_advanced_scripts.py</code><p>7/7 automated integrity &amp; regression tests covering manifests, scaffolding &amp; mixing.</p></div>
-      </div>
-    </div>
-  </section>
+<script type="module">
+import * as THREE from 'three';
 
-  <!-- Outro Band -->
-  <section class="outro" aria-labelledby="outro-title">
-    <div class="outro-inner">
-      <h2 class="outro-headline" id="outro-title">now go <em>vyro.</em></h2>
-      <div class="outro-grid">
-        <p class="outro-meta">works with google antigravity, claude code, codex cli, cursor, copilot, and opencode via built-in plugin manifests and auto-discovery links.</p>
-        <div class="outro-actions">
-          <div class="install-stack">
-            <span class="install-label">claude code</span>
-            <pre class="install"><button class="copy" type="button" data-copy="/plugin marketplace add chellamuthukumar001/VYRO&#10;/plugin install vyro@vyro">copy</button><code><span class="prompt">$</span> /plugin marketplace add chellamuthukumar001/VYRO
-<span class="prompt">$</span> /plugin install vyro@vyro</code></pre>
-            <span class="install-label">codex cli</span>
-            <pre class="install"><button class="copy" type="button" data-copy="codex plugin marketplace add chellamuthukumar001/VYRO&#10;codex plugin add vyro@vyro">copy</button><code><span class="prompt">$</span> codex plugin marketplace add chellamuthukumar001/VYRO
-<span class="prompt">$</span> codex plugin add vyro@vyro</code></pre>
-            <span class="install-label">any other agent</span>
-            <pre class="install"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro</code></pre>
-            <span class="install-label">just /vyro-slim</span>
-            <pre class="install"><button class="copy" type="button" data-copy="npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim">copy</button><code><span class="prompt">$</span> npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim</code></pre>
-          </div>
-        </div>
-      </div>
-      <div class="colophon">
-        <span><a href="https://github.com/chellamuthukumar001/VYRO" target="_blank" rel="noopener">github.com/chellamuthukumar001/VYRO</a> · mit license</span>
-        <span>based on <a href="https://github.com/latent-spaces/brag" target="_blank" rel="noopener">latent-spaces/brag</a> · music: sascha ende, ende.app (cc by 4.0) · sfx: kenney (cc0)</span>
-      </div>
-    </div>
-  </section>
-</main>
+const WORK = [
+  { id:'hook',    num:'01', title:'Hook & Storyboard',   cmd:'/vyro --tone default',           desc:'Opens with a 2-second hook, maps entry → key action → result, and enforces the 0.3s/word reading-time floor.', bg:'#0e100d', fg:'#f4f1ea', ac:'#a8ff35' },
+  { id:'engines', num:'02', title:'Dual-Engine Render',  cmd:'/vyro --engine standalone',      desc:'Full Hyperframes workflow with Kokoro voiceover — plus a standalone Chromium/FFmpeg stage with full bundled audio.', bg:'#121016', fg:'#f4f1ea', ac:'#7c5cff' },
+  { id:'audio',   num:'03', title:'Beat-Sync & -14 LUFS',cmd:'/vyro --music vol-10',           desc:'5 Ende.app music tracks, 10 beat-cue presets, 260 Kenney/Keyboard SFX, VO auto-ducking & -14 LUFS mastering.', bg:'#140f0c', fg:'#f4f1ea', ac:'#ff6b35' },
+  { id:'tones',   num:'04', title:'10 Tone Presets',     cmd:'/vyro --tone editorial-tech',    desc:'All 7 core tones (default, polished, yc-parody, chaotic, deadpan, cinematic, app-store) + 3 bonus presets.', bg:'#f4f1ea', fg:'#0a0a0b', ac:'#0a0a0b' },
+  { id:'formats', num:'05', title:'9:16 Safe Zones',     cmd:'/vyro --format all',             desc:'Exports 16:9, 9:16 & 1:1 with built-in Reels, TikTok & Shorts exclusion overlays (y 250–1536, right 140px clear).', bg:'#0c1218', fg:'#f4f1ea', ac:'#00c2ff' },
+  { id:'poster',  num:'06', title:'Frame-0 Poster Bake', cmd:'/vyro --quality delivery',       desc:'Extracts the strongest settled frame to vyro.jpg, bakes it as frame 0 atomically, and verifies sync with ffprobe.', bg:'#a8ff35', fg:'#0a0a0b', ac:'#0a0a0b' },
+  { id:'url',     num:'07', title:'Live Website Mode',   cmd:'/vyro https://example.com',      desc:'Inspects local code, live JS-rendered websites, or shallow-cloned GitHub repos directly into animated scenes.', bg:'#121210', fg:'#f4f1ea', ac:'#facc15' },
+  { id:'cli',     num:'08', title:'Retro Terminal Mode', cmd:'/vyro --tone retro-terminal',    desc:'Authentic monospace CLI bursts scored with 32 randomized CC0 keyboard keypress WAV sounds.', bg:'#071209', fg:'#5cff78', ac:'#5cff78' },
+];
 
-<script src="main.js" defer></script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const mix = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+const out = t => 1 - (1 - t) ** 3;
+const span = (p, a, b) => clamp((p - a) / (b - a));
+
+/* ---------- Live Animated Canvas Textures (zero external dependencies) ---------- */
+const CW = 768, CH = 484;
+function drawCardFrame(ctx, item, t, i) {
+  ctx.fillStyle = item.bg;
+  ctx.fillRect(0, 0, CW, CH);
+
+  // Subtle architectural grid
+  const isLight = item.bg === '#f4f1ea' || item.bg === '#a8ff35';
+  ctx.strokeStyle = isLight ? 'rgba(10,10,11,0.08)' : 'rgba(244,241,234,0.06)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x < CW; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, CH); ctx.stroke(); }
+  for (let y = 0; y < CH; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CW, y); ctx.stroke(); }
+
+  // Top metadata bar
+  ctx.font = '500 20px "IBM Plex Mono", monospace';
+  ctx.fillStyle = isLight ? 'rgba(10,10,11,0.65)' : 'rgba(244,241,234,0.55)';
+  ctx.fillText(`${item.num} / VYRO`, 38, 48);
+  const pulse = 0.55 + 0.45 * Math.sin(t * 4 + i);
+  ctx.fillStyle = item.ac;
+  ctx.globalAlpha = pulse;
+  ctx.beginPath(); ctx.arc(CW - 46, 40, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+
+  // Per-card bespoke motion graphics
+  ctx.fillStyle = item.fg;
+  if (item.id === 'hook') {
+    const shift = Math.sin(t * 1.8) * 10;
+    ctx.font = '600 68px "Inter Tight", sans-serif';
+    ctx.fillText('Stop shipping', 38, 195 + shift * 0.4);
+    ctx.fillStyle = item.ac;
+    ctx.fillRect(36, 224, 240, 76);
+    ctx.fillStyle = '#0a0a0b';
+    ctx.fillText('silent', 52, 286);
+    ctx.fillStyle = item.fg;
+    ctx.fillText('screenshots.', 38, 370 - shift * 0.3);
+  } else if (item.id === 'engines') {
+    ctx.font = '600 50px "Inter Tight", sans-serif';
+    ctx.fillText('Hyperframes', 38, 185);
+    ctx.fillStyle = item.ac;
+    ctx.fillText('+ Standalone', 38, 250);
+    const barW = 280 + 180 * (0.5 + 0.5 * Math.sin(t * 1.6));
+    ctx.fillStyle = 'rgba(244,241,234,0.14)';
+    ctx.fillRect(38, 316, CW - 76, 18);
+    ctx.fillStyle = item.ac;
+    ctx.fillRect(38, 316, barW, 18);
+    ctx.font = '500 20px "IBM Plex Mono", monospace';
+    ctx.fillStyle = item.fg;
+    ctx.fillText('ONE BRIEF · ZERO LOCK-IN', 38, 382);
+  } else if (item.id === 'audio') {
+    const bars = 20;
+    for (let b = 0; b < bars; b++) {
+      const h = 36 + 130 * (0.5 + 0.5 * Math.sin(t * 5.2 + b * 0.55));
+      ctx.fillStyle = b % 4 === 0 ? '#a8ff35' : item.ac;
+      ctx.fillRect(38 + b * 34, 300 - h, 20, h);
+    }
+    ctx.font = '600 56px "Inter Tight", sans-serif';
+    ctx.fillStyle = item.fg;
+    ctx.fillText('-14 LUFS · 260 SFX', 38, 386);
+  } else if (item.id === 'tones') {
+    const names = ['DEFAULT', 'CHAOTIC', 'YC-PARODY', 'EDITORIAL', 'CINEMATIC', 'DEADPAN'];
+    const idx = Math.floor(t * 0.9) % names.length;
+    ctx.font = '600 84px "Inter Tight", sans-serif';
+    ctx.fillStyle = '#0a0a0b';
+    ctx.fillText(names[idx], 38, 255);
+    ctx.font = '500 22px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(10,10,11,0.6)';
+    ctx.fillText(`PRESET ${idx + 1} OF 10  ·  FREEFORM SUPPORTED`, 38, 320);
+  } else if (item.id === 'formats') {
+    // 16:9 / 9:16 / 1:1 boxes
+    ctx.strokeStyle = item.ac; ctx.lineWidth = 3;
+    ctx.strokeRect(42, 165, 220, 124);
+    ctx.strokeRect(306, 118, 126, 224);
+    ctx.strokeRect(478, 154, 156, 156);
+    // Safe zone tint on 9:16
+    ctx.fillStyle = 'rgba(255,59,48,0.34)';
+    ctx.fillRect(308, 120, 122, 29);
+    ctx.fillRect(308, 296, 122, 44);
+    ctx.font = '500 22px "IBM Plex Mono", monospace';
+    ctx.fillStyle = item.fg;
+    ctx.fillText('16:9', 124, 236);
+    ctx.fillText('9:16', 341, 236);
+    ctx.fillText('1:1', 536, 238);
+    ctx.fillStyle = item.ac;
+    ctx.fillText('SAFE ZONES BUILT IN', 38, 412);
+  } else if (item.id === 'poster') {
+    ctx.fillStyle = '#0a0a0b';
+    ctx.font = '700 82px "Inter Tight", sans-serif';
+    ctx.fillText('FRAME 0', 38, 235);
+    ctx.fillText('BAKED.', 38, 320);
+    ctx.font = '500 22px "IBM Plex Mono", monospace';
+    ctx.fillText('vyro.jpg  →  600/600 FRAMES · PASS', 38, 396);
+  } else if (item.id === 'url') {
+    ctx.strokeStyle = item.ac; ctx.lineWidth = 2.5;
+    ctx.strokeRect(38, 148, CW - 76, 62);
+    ctx.font = '500 26px "IBM Plex Mono", monospace';
+    ctx.fillStyle = item.ac;
+    ctx.fillText('https://your-product.com', 64, 188);
+    ctx.font = '600 52px "Inter Tight", sans-serif';
+    ctx.fillStyle = item.fg;
+    ctx.fillText('Extract. Animate. Ship.', 38, 310);
+    const prog = (t * 0.45) % 1;
+    ctx.fillStyle = item.ac;
+    ctx.fillRect(38, 360, (CW - 76) * prog, 10);
+  } else if (item.id === 'cli') {
+    const full = '$ npx skills add .../VYRO';
+    const shown = full.slice(0, Math.floor((t * 8) % (full.length + 10)));
+    ctx.font = '500 34px "IBM Plex Mono", monospace';
+    ctx.fillStyle = item.ac;
+    ctx.fillText(shown + (Math.sin(t * 7) > 0 ? '▌' : ''), 38, 200);
+    ctx.font = '400 24px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(92,255,120,0.75)';
+    ctx.fillText('✓ 5 tracks · 260 SFX ready', 38, 278);
+    ctx.fillText('✓ vyro.mp4 rendered (20.0s)', 38, 322);
+    ctx.fillText('✓ share-copy.txt written', 38, 366);
+  }
+
+  // Bottom command label
+  ctx.font = '400 18px "IBM Plex Mono", monospace';
+  ctx.fillStyle = isLight ? 'rgba(10,10,11,0.7)' : 'rgba(244,241,234,0.52)';
+  ctx.fillText(item.cmd, 38, CH - 34);
+}
+
+/* ---------- Three.js Renderer ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setClearColor(0, 0);
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const scene = new THREE.Scene();
+const FOV = 35;
+const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+
+/* ---------- Ribbon Path (exact Vante sweep) ---------- */
+let path, PATH_L = 1;
+const SAMPLES = 1200, pathP = [], pathT = [];
+const PH0 = -1.5, PH1 = Math.PI * 2 + 1.35;
+function buildPath() {
+  const pts = [];
+  for (let i = 0; i <= 160; i++) {
+    const t = i / 160, ph = mix(PH0, PH1, t), cs = Math.cos(ph), u = 2 * t - 1;
+    const depth = cs > 0 ? 7.6 + 16.4 * cs ** 0.9 : 7.6 + 2.2 * cs;
+    const edge = 0.84 + 0.5 * span(0.14 - t, 0, 0.14) + 0.8 * span(t, 0.84, 1);
+    pts.push(new THREE.Vector3(
+      edge * Math.sin(ph) * depth * 0.561,
+      0.5 * Math.sign(u) * Math.abs(u) ** 1.4 * depth * 0.63,
+      -depth
+    ));
+  }
+  path = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+  path.arcLengthDivisions = 1500;
+  PATH_L = path.getLength();
+  pathP.length = pathT.length = 0;
+  for (let i = 0; i <= SAMPLES; i++) {
+    const u = i / SAMPLES;
+    pathP.push(path.getPointAt(u));
+    pathT.push(path.getTangentAt(u));
+  }
+}
+const at = (s, op, ot) => {
+  const f = clamp(s / PATH_L) * SAMPLES, i = Math.min(SAMPLES - 1, Math.floor(f)), k = f - i;
+  op.lerpVectors(pathP[i], pathP[i + 1], k);
+  ot.lerpVectors(pathT[i], pathT[i + 1], k).normalize();
+};
+
+/* ---------- Cards ---------- */
+const CARD_W = 2.1, CARD_H = 1.32, GAP = 0.03, STEP = CARD_W + GAP, NX = 28, NY = 3;
+const vs = `varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const fs = `uniform sampler2D map;uniform float aspect,radius;varying vec2 vUv;
+void main(){
+  vec2 q=(abs(vUv-.5)-.5)*vec2(aspect,1.)+radius;
+  float d=length(max(q,0.))+min(max(q.x,q.y),0.)-radius;
+  float px=fwidth(d),a=1.-smoothstep(-px,px,d);
+  if(a<.01)discard;
+  vec2 uv=vUv;if(!gl_FrontFacing)uv.x=1.-uv.x;
+  vec3 c=texture2D(map,uv).rgb;
+  float edge=smoothstep(-.012-px,-.012,d);
+  gl_FragColor=vec4(mix(c,vec3(1.),edge*.12),a);
+}`;
+
+const cards = WORK.map((item, i) => {
+  const cv = document.createElement('canvas');
+  cv.width = CW; cv.height = CH;
+  const ctx = cv.getContext('2d');
+  drawCardFrame(ctx, item, 0, i);
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.generateMipmaps = false;
+
+  const geo = new THREE.PlaneGeometry(1, 1, NX, NY);
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: vs, fragmentShader: fs,
+    transparent: true, side: THREE.DoubleSide,
+    uniforms: { map: { value: tex }, aspect: { value: CARD_W / CARD_H }, radius: { value: 0.018 } }
+  });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  return { i, item, cv, ctx, tex, geo, mat, mesh, rect: null };
+});
+
+/* ---------- Responsive Layout ---------- */
+const GZ = 8;
+let W = 1, H = 1, asp = 1, cols = 3, rows = 2, tanH = 0.3153;
+function resize() {
+  W = innerWidth; H = innerHeight; asp = W / H;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(W, H, false);
+  camera.aspect = asp;
+  camera.fov = asp < 16 / 9 ? Math.atan(0.561 / asp) * 360 / Math.PI : FOV;
+  camera.updateProjectionMatrix();
+  tanH = Math.tan(camera.fov * Math.PI / 360);
+  cols = asp < 0.9 ? 2 : 3;
+  rows = asp < 0.9 ? 3 : 2;
+}
+addEventListener('resize', resize);
+resize();
+buildPath();
+
+function grid(i) {
+  const vh = 2 * GZ * tanH, vw = vh * asp, gw = vw * (cols === 3 ? 0.74 : 0.88), gap = gw * 0.017;
+  const cw = (gw - gap * (cols - 1)) / cols, ch = cw / (CARD_W / CARD_H), gh = ch * rows + gap * 1.6 * (rows - 1);
+  const c = i % cols, r = Math.floor(i / cols);
+  return { x: -gw / 2 + cw / 2 + c * (cw + gap), y: gh / 2 - ch / 2 - r * (ch + gap * 1.6), w: cw, h: ch, vw, vh, c, r };
+}
+
+/* ---------- Scroll Mapping ---------- */
+let target = 0, p = 0;
+const readScroll = () => {
+  const t = $('track');
+  const max = Math.max(1, t.offsetHeight - innerHeight);
+  target = clamp(scrollY / max);
+  const totalMax = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  $('prog-bar').style.height = `${(clamp(scrollY / totalMax) * 100).toFixed(1)}%`;
+};
+addEventListener('scroll', readScroll, { passive: true });
+readScroll();
+
+/* ---------- Pose Math ---------- */
+const op = new THREE.Vector3(), ot = new THREE.Vector3(), up = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), vp = new THREE.Vector3();
+function poseRibbon(c, head) {
+  const pos = c.geo.attributes.position, centre = head - c.i * STEP;
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, lu = ix / NX - 0.5, lv = 0.5 - iy / NY;
+    at(centre + lu * CARD_W, op, ot);
+    up.copy(Y).addScaledVector(ot, -Y.dot(ot)).normalize();
+    vp.copy(op).addScaledVector(up, lv * CARD_H);
+    pos.setXYZ(k, vp.x, vp.y, vp.z);
+  }
+  pos.needsUpdate = true;
+}
+function poseGrid(c, q) {
+  const g = grid(c.i), pos = c.geo.attributes.position;
+  const dx = (g.c - (cols - 1) / 2) * 1.2, dy = g.r < rows / 2 ? 1 : -1;
+  const ox = dx * g.vw * 0.62 * (1 - q), oy = dy * g.vh * (g.c === 1 ? 0.95 : 0.34) * (1 - q);
+  const tilt = (1 - q) * 0.22 * (g.c - 1 || 0.5) * dy;
+  const cs = Math.cos(tilt), sn = Math.sin(tilt);
+  for (let iy = 0; iy <= NY; iy++) for (let ix = 0; ix <= NX; ix++) {
+    const k = iy * (NX + 1) + ix, x = (ix / NX - 0.5) * g.w, y = (0.5 - iy / NY) * g.h;
+    pos.setXYZ(k, g.x + ox + x * cs - y * sn, g.y + oy + x * sn + y * cs, -GZ - (1 - q) * 0.6 * Math.sin(ix / NX * Math.PI));
+  }
+  pos.needsUpdate = true;
+  c.rect = g;
+}
+
+const RIB_A = 0.14, RIB_B = 0.63;
+function render(nowSec) {
+  const pp = p;
+  // Centered on first paint, gliding outward in opposite directions as ribbon enters
+  const run = mix(0, 72, ease(span(pp, 0.03, 0.54)));
+  const hlAlpha = 1 - span(pp, 0.44, 0.58);
+  $('l1').style.transform = `translate3d(${-run}vw,0,0)`;
+  $('l2').style.transform = `translate3d(${run}vw,0,0)`;
+  $('l1').style.opacity = hlAlpha;
+  $('l2').style.opacity = hlAlpha;
+  const capA = 1 - span(pp, 0.1, 0.22);
+  $('cap').style.opacity = capA;
+  const intro = 1 - span(pp, 0, 0.08);
+  for (const id of ['hint', 'cross', 'glow']) $(id).style.opacity = intro;
+  $('rule').style.transform = `scaleX(${ease(span(pp, 0.72, 0.86))})`;
+
+  const pr = span(pp, RIB_A, RIB_B);
+  const head = mix(0, PATH_L + cards.length * STEP, pr);
+  for (const c of cards) {
+    const s = head - c.i * STEP, end = PATH_L - CARD_W;
+    if (s < end) {
+      c.mesh.visible = s > CARD_W; c.rect = null;
+      if (c.mesh.visible) poseRibbon(c, head);
+    } else if (c.i < cols * rows) {
+      const st = mix(RIB_A, RIB_B, (end + c.i * STEP) / (PATH_L + cards.length * STEP));
+      const q = out(span(pp, st, st + 0.13));
+      c.mesh.visible = q > 0.001;
+      if (c.mesh.visible) poseGrid(c, q);
+    } else {
+      c.mesh.visible = false; c.rect = null;
+    }
+    if (c.mesh.visible) {
+      drawCardFrame(c.ctx, c.item, nowSec, c.i);
+      c.tex.needsUpdate = true;
+    }
+  }
+  renderer.render(scene, camera);
+}
+
+/* ---------- Hover & Click on Grid Cards ---------- */
+const nameEl = $('name');
+let hovered = null;
+$('stage').addEventListener('pointermove', e => {
+  let hit = null;
+  if (p > 0.82) {
+    const rect = $('stage').getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / W - 0.5), ny = (0.5 - (e.clientY - rect.top) / H);
+    for (const c of cards) {
+      const g = c.rect; if (!g) continue;
+      if (Math.abs(nx * g.vw - g.x) < g.w / 2 && Math.abs(ny * g.vh - g.y) < g.h / 2) hit = c;
+    }
+  }
+  hovered = hit;
+  $('stage').style.cursor = hit ? 'pointer' : '';
+  nameEl.style.opacity = hit ? 1 : 0;
+  if (hit) {
+    nameEl.textContent = `${hit.item.num} · ${hit.item.title} — click`;
+    const tx = e.clientX + 260 > W ? e.clientX - 245 : e.clientX + 14;
+    nameEl.style.transform = `translate(${Math.max(12, tx)}px,${e.clientY + 16}px)`;
+  }
+});
+$('stage').addEventListener('click', () => {
+  if (!hovered) return;
+  const it = hovered.item;
+  nameEl.style.opacity = 0;
+  $('m-kicker').textContent = `${it.num} · vyro capability`;
+  $('m-title').textContent = it.title;
+  $('m-desc').textContent = it.desc;
+  $('m-cmd').innerHTML = `<span class="p">$</span> ${it.cmd}`;
+  $('m-copy').dataset.copy = it.cmd;
+  $('modal').classList.add('is-open');
+});
+$('m-close').addEventListener('click', () => $('modal').classList.remove('is-open'));
+$('modal').addEventListener('click', e => { if (e.target.id === 'modal') $('modal').classList.remove('is-open'); });
+
+/* ---------- Pager Checkpoints ---------- */
+const stops = [0, 0.34, 0.62, 0.96];
+$('pg-next').addEventListener('click', () => {
+  const max = $('track').offsetHeight - innerHeight;
+  const next = stops.find(s => s > target + 0.04);
+  if (next !== undefined) scrollTo({ top: next * max, behavior: 'smooth' });
+  else $('install').scrollIntoView({ behavior: 'smooth' });
+});
+$('pg-prev').addEventListener('click', () => {
+  const max = $('track').offsetHeight - innerHeight;
+  const prev = [...stops].reverse().find(s => s < target - 0.04);
+  scrollTo({ top: (prev ?? 0) * max, behavior: 'smooth' });
+});
+
+/* ---------- Audio Toggle (real Ende.app preview track) ---------- */
+const bgAudio = $('bg-audio');
+const sndBtn = $('snd-btn');
+sndBtn.addEventListener('click', async () => {
+  const on = sndBtn.getAttribute('aria-pressed') === 'true';
+  if (!on) {
+    bgAudio.volume = 0.32;
+    try {
+      await bgAudio.play();
+      sndBtn.setAttribute('aria-pressed', 'true');
+      sndBtn.classList.add('is-on');
+      sndBtn.innerHTML = '<i></i>MUTE';
+    } catch { /* autoplay prevented */ }
+  } else {
+    bgAudio.pause();
+    sndBtn.setAttribute('aria-pressed', 'false');
+    sndBtn.classList.remove('is-on');
+    sndBtn.innerHTML = '<i></i>SOUND';
+  }
+});
+
+/* ---------- Copy Buttons ---------- */
+const legacyCopy = (text) => {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  document.body.removeChild(ta); return ok;
+};
+document.querySelectorAll('.copy[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy || '';
+    let ok = false;
+    if (navigator.clipboard?.writeText) { try { await navigator.clipboard.writeText(text); ok = true; } catch {} }
+    if (!ok) ok = legacyCopy(text);
+    if (ok) {
+      const orig = btn.textContent;
+      btn.dataset.state = 'copied'; btn.textContent = 'copied';
+      setTimeout(() => { btn.dataset.state = ''; btn.textContent = orig; }, 1500);
+    }
+  });
+});
+
+/* ---------- Animation Loop ---------- */
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function loop(ts) {
+  p += (target - p) * (reduced ? 1 : 0.09);
+  if (Math.abs(target - p) < 0.00005) p = target;
+  render(ts * 0.001);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
 </body>
 </html>
