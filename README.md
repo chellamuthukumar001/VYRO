@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://chellamuthukumar001.github.io/VYRO/">
-  <img src="docs/assets/og.png" alt="VYRO — you built it. now vyro." width="100%" />
+  <img src="docs/assets/banner.png" alt="VYRO — Built in Motion." width="100%" />
 </a>
 
 <br />
