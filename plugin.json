@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vyro",
+  "version": "1.0.0",
+  "description": "VYRO — an advanced AI video creation skill that turns any project directory, live website URL, or GitHub repo into a short, polished, beat-synced launch video with music, SFX, motion, optional voiceover, captions, and share copy.",
+  "author": {
+    "name": "P. Chella Muthu Kumar",
+    "url": "https://github.com/chellamuthukumar001/VYRO"
+  },
+  "homepage": "https://github.com/chellamuthukumar001/VYRO",
+  "repository": "https://github.com/chellamuthukumar001/VYRO",
+  "license": "MIT",
+  "keywords": [
+    "vyro",
+    "video",
+    "launch-video",
+    "hyperframes",
+    "ffmpeg",
+    "playwright",
+    "beat-sync",
+    "audio-mastering",
+    "agent-skill",
+    "skill"
+  ]
+}

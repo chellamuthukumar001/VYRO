@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VYRO Standalone Stage</title>
+  <style>
+    :root {
+      /* Replace with exact project tokens (prefer sRGB hex for contrast checks) */
+      --stage-w: 1920px;
+      --stage-h: 1080px;
+      --bg: #0c0d10;
+      --surface: #16181f;
+      --text: #f6f7fb;
+      --muted: #9aa1b2;
+      --accent: #7c5cff;
+      --font-display: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: var(--stage-w);
+      height: var(--stage-h);
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* Always hide inactive scenes with display: none (never visibility: hidden) */
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 6%;
+    }
+    .scene.active {
+      display: flex;
+    }
+
+    /* Optional subtle audio-reactive glow layer */
+    #ambient-glow {
+      position: absolute;
+      inset: -20%;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 58%);
+      opacity: 0.45;
+      transform: scale(1);
+    }
+
+    /* Vertical safe-zone overlay (Reels / TikTok / Shorts: 1080x1920) */
+    #safe-zone-guide {
+      position: absolute;
+      inset: 0;
+      display: none;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    #safe-zone-guide.visible {
+      display: block;
+    }
+    .sz-band {
+      position: absolute;
+      background: rgba(255, 59, 48, 0.28);
+      border: 2px dashed rgba(255, 110, 96, 0.9);
+    }
+    .sz-label {
+      position: absolute;
+      font: 700 22px/1.2 var(--font-mono);
+      color: #fff;
+      background: rgba(200, 30, 20, 0.85);
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .sz-top { top: 0; left: 0; right: 0; height: 13.02%; }
+    .sz-bottom { bottom: 0; left: 0; right: 0; height: 20%; }
+    .sz-right { top: 50%; right: 0; bottom: 0; width: 12.96%; }
+
+    /* Sample typography */
+    .display {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 5.2vw, 124px);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+    }
+    .subtitle {
+      font-size: clamp(24px, 2vw, 44px);
+      line-height: 1.3;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <main id="stage" data-duration="20" data-fps="30">
+    <div id="ambient-glow"></div>
+
+    <!-- Replace scenes with real product UI, components, copy, and assets -->
+    <section id="scene-hook" class="scene" data-start="0" data-end="3.0">
+      <div style="text-align: center; max-width: 1400px;">
+        <h1 class="display" id="hook-title">Your hook lands here.</h1>
+      </div>
+    </section>
+
+    <section id="scene-reveal" class="scene" data-start="3.0" data-end="7.0">
+      <div style="text-align: center; max-width: 1400px;">
+        <h2 class="display" id="reveal-title">Product Name</h2>
+        <p class="subtitle" id="reveal-sub">Specific claim from the project.</p>
+      </div>
+    </section>
+
+    <!-- Safe-zone verification overlay (visible only when window.setSafeZoneGuide(true)) -->
+    <div id="safe-zone-guide" aria-hidden="true">
+      <div class="sz-band sz-top"><span class="sz-label" style="bottom: 12px; left: 16px;">TOP UI ZONE (0–250px)</span></div>
+      <div class="sz-band sz-bottom"><span class="sz-label" style="top: 12px; left: 16px;">CAPTION / AUDIO ZONE (1536–1920px)</span></div>
+      <div class="sz-band sz-right"><span class="sz-label" style="top: 12px; right: 12px; writing-mode: vertical-rl;">ACTION ICONS</span></div>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Pure-function-of-time animation utilities.
+     * Frame capture MUST call window.seekTo(t) after awaiting window.__VYRO_READY__.
+     */
+    const Vyro = {
+      clamp(v, min = 0, max = 1) { return Math.max(min, Math.min(max, v)); },
+      progress(t, start, end) { return this.clamp((t - start) / Math.max(1e-6, end - start)); },
+      lerp(a, b, p) { return a + (b - a) * p; },
+      easeOutCubic(p) { return 1 - Math.pow(1 - p, 3); },
+      easeInCubic(p) { return p * p * p; },
+      easeOutExpo(p) { return p === 1 ? 1 : 1 - Math.pow(2, -10 * p); },
+      easeInOutQuart(p) { return p < 0.5 ? 8 * p * p * p * p : 1 - Math.pow(-2 * p + 2, 4) / 2; },
+      easeOutBack(p, c1 = 1.45) {
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2);
+      },
+      // Optional per-frame RMS energy envelope [0..1], populated if audio-envelope.json is loaded
+      audioEnvelope: null,
+      rmsAt(t, fps = 30) {
+        if (!this.audioEnvelope || !this.audioEnvelope.length) return 0;
+        const idx = Math.max(0, Math.min(this.audioEnvelope.length - 1, Math.floor(t * fps)));
+        return this.audioEnvelope[idx] || 0;
+      },
+      activateScene(id, active) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle("active", Boolean(active));
+      },
+      setStageSize(width, height) {
+        document.documentElement.style.setProperty("--stage-w", width + "px");
+        document.documentElement.style.setProperty("--stage-h", height + "px");
+      },
+    };
+
+    window.setSafeZoneGuide = (visible) => {
+      document.getElementById("safe-zone-guide")?.classList.toggle("visible", Boolean(visible));
+    };
+
+    window.seekTo = (t) => {
+      // Subtle audio-reactive ambient glow
+      const rms = Vyro.rmsAt(t);
+      const glow = document.getElementById("ambient-glow");
+      if (glow) {
+        glow.style.opacity = String(0.35 + rms * 0.25);
+        glow.style.transform = `scale(${(1 + rms * 0.06).toFixed(4)})`;
+      }
+
+      // Scene 1: Hook [0, 3.0) — fast-in, long settled hold, clean exit
+      const s1 = t >= 0 && t < 3.0;
+      Vyro.activateScene("scene-hook", s1);
+      if (s1) {
+        const inP = Vyro.easeOutExpo(Vyro.progress(t, 0.0, 0.45));
+        const outP = Vyro.easeInCubic(Vyro.progress(t, 2.65, 2.98));
+        const el = document.getElementById("hook-title");
+        if (el) {
+          el.style.opacity = String(inP * (1 - outP));
+          el.style.transform = `translateY(${((1 - inP) * 42 - outP * 28).toFixed(2)}px) scale(${(0.96 + 0.04 * inP).toFixed(4)})`;
+        }
+      }
+
+      // Scene 2: Reveal [3.0, 7.0) — staggered entry (no double exposure)
+      const s2 = t >= 3.0 && t < 7.0;
+      Vyro.activateScene("scene-reveal", s2);
+      if (s2) {
+        const titleP = Vyro.easeOutExpo(Vyro.progress(t, 3.05, 3.5));
+        const subP = Vyro.easeOutCubic(Vyro.progress(t, 3.35, 3.8));
+        const outP = Vyro.easeInCubic(Vyro.progress(t, 6.6, 6.98));
+        const title = document.getElementById("reveal-title");
+        const sub = document.getElementById("reveal-sub");
+        if (title) {
+          title.style.opacity = String(titleP * (1 - outP));
+          title.style.transform = `translateY(${((1 - titleP) * 36).toFixed(2)}px)`;
+        }
+        if (sub) {
+          sub.style.opacity = String(subP * (1 - outP));
+          sub.style.transform = `translateY(${((1 - subP) * 20).toFixed(2)}px)`;
+        }
+      }
+    };
+
+    window.__VYRO_READY__ = (async () => {
+      if (document.fonts?.ready) await document.fonts.ready;
+      const imgs = [...document.querySelectorAll("img")];
+      await Promise.all(
+        imgs.map((img) => (img.complete ? img.decode().catch(() => {}) : new Promise((res) => { img.onload = img.onerror = res; })))
+      );
+      window.seekTo(0);
+      return true;
+    })();
+  </script>
+</body>
+</html>

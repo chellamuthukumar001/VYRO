@@ -1,0 +1,14 @@
+*.mp3 binary
+*.ogg binary
+*.wav binary
+*.mp4 binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary
+*.woff2 binary
+*.md text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.html text eol=lf
+*.toml text eol=lf

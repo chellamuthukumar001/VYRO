@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated video run outputs
+vyro-output/
+vyro-output-*/
+brag-output/
+brag-output-*/
+
+# Editor
+.vscode/
+.idea/
