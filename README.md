@@ -1,105 +1,128 @@
-# VYRO
+<div align="center">
 
-**You built it. Now launch it with VYRO.**
+<a href="https://chellamuthukumar001.github.io/VYRO/">
+  <img src="docs/assets/og.png" alt="VYRO — you built it. now vyro." width="100%" />
+</a>
 
-**VYRO** (`/vyro`) is an advanced multi-agent video creation skill that turns any project directory, live website URL, or GitHub repository into a short, polished, shareable launch video — with beat-synced music, sound effects, motion, optional voiceover, captions, poster frame baking, and share copy.
+<br />
 
-Built with full workflow, asset, and multi-agent plugin parity with [`latent-spaces/brag`](https://github.com/latent-spaces/brag) (v0.6.0), extended with dual-engine rendering, broadcast audio mastering, multi-input inspection, multi-format export, safe-zone verification, and automated QA tooling.
+# ⚡ `/vyro`
 
-## Install VYRO
+### **You built it. Now launch it with VYRO.**
 
-### Codex
+An advanced multi-agent skill that turns any **project directory**, **live website URL**, or **GitHub repo** into a short, polished, beat-synced **20-second launch video** — with music, **260 SFX**, motion, optional voiceover, captions, frame-0 poster baking, and share copy.
 
+<br />
+
+[![Live Site](https://img.shields.io/badge/LIVE_SITE-chellamuthukumar001.github.io%2FVYRO-a8ff35?style=for-the-badge&logo=githubpages&logoColor=0d120a&labelColor=0d120a)](https://chellamuthukumar001.github.io/VYRO/)
+[![Release](https://img.shields.io/badge/VERSION-v1.0.0-7c5cff?style=for-the-badge&labelColor=0d120a)](https://github.com/chellamuthukumar001/VYRO)
+[![License: MIT](https://img.shields.io/badge/LICENSE-MIT-00d4aa?style=for-the-badge&labelColor=0d120a)](LICENSE)
+
+[![Dual Engine](https://img.shields.io/badge/ENGINES-Hyperframes_%2B_Standalone-ff6b35?style=flat-square&labelColor=0d120a)](#-dual-engine-workflow)
+[![Tones](https://img.shields.io/badge/TONES-10_Presets-a8ff35?style=flat-square&labelColor=0d120a)](#-10-tone-presets)
+[![SFX](https://img.shields.io/badge/SFX-260_CC0_Files-00c2ff?style=flat-square&labelColor=0d120a)](#-bundled-audio--sfx-pack)
+[![Music](https://img.shields.io/badge/MUSIC-5_Tracks_%2B_Beat_Cues-ff3b81?style=flat-square&labelColor=0d120a)](#-bundled-audio--sfx-pack)
+[![Mastering](https://img.shields.io/badge/AUDIO--14_LUFS_Mastered-facc15?style=flat-square&labelColor=0d120a)](#-scripts-automation-toolkit)
+[![Multi-Agent](https://img.shields.io/badge/AGENTS-Antigravity_%7C_Claude_%7C_Codex_%7C_OpenCode-a78bfa?style=flat-square&labelColor=0d120a)](#-install-vyro)
+
+**[🌐 Live Site & Tone Lab](https://chellamuthukumar001.github.io/VYRO/)** &nbsp;·&nbsp; **[🚀 Install](#-install-vyro)** &nbsp;·&nbsp; **[🎨 Tones](#-10-tone-presets)** &nbsp;·&nbsp; **[🎧 Audio](#-bundled-audio--sfx-pack)** &nbsp;·&nbsp; **[🛠️ Scripts](#-scripts-automation-toolkit)** &nbsp;·&nbsp; **[🤖 Other Agents](docs/other-agents.md)**
+
+</div>
+
+---
+
+## ✨ Why VYRO?
+
+Built with full workflow, asset, and multi-agent plugin parity with [`latent-spaces/brag`](https://github.com/latent-spaces/brag) (v0.6.0) — and supercharged with standalone rendering, automated mastering, multi-input inspection, multi-format export, and QA verification.
+
+| Capability | Standard Workflow | ⚡ **VYRO** |
+|---|---|---|
+| 🔌 **Multi-agent plugin & marketplace layout** | ✅ | ✅ `.claude-plugin/`, `.codex-plugin/`, `.agents/`, `.claude/`, `.opencode/` |
+| 🪶 **Lean zero-asset mode (`/vyro-slim`)** | ✅ | ✅ Bundled in `skills/vyro-slim/` & `skills/vyro/slim.md` |
+| 🎵 **Bundled music + beat-cue presets** | ✅ 5 tracks + 10 cues | ✅ All 16 files included (Ende.app CC BY 4.0) |
+| 🔊 **Bundled SFX + HF-risk analysis** | ✅ 260 SFX | ✅ All 262 files included (Kenney + Keyboard Pack CC0) |
+| 🎨 **Tone presets** | 7 core | ✅ **10 presets** (+ `editorial-tech`, `retro-terminal`, `kinetic-minimal`) |
+| 🌐 **Input sources** | Local project | ✅ Local code · **Live Website URL** · **GitHub Repo URL** · `--focus` |
+| 🖥️ **Standalone engine with bundled audio** | ❌ | ✅ `--engine standalone` (pure-function HTML stage + Playwright + FFmpeg) |
+| 🎚️ **Audio mixer, VO ducking & `-14 LUFS`** | ❌ | ✅ `scripts/audio_mixer.py` (auto `imageio_ffmpeg` fallback) |
+| 🔍 **Preflight checker & plan validator** | ❌ | ✅ `scripts/preflight_check.py` + `scripts/scaffold_run.py` |
+| 🖼️ **Cross-platform frame-0 poster & verify** | Manual | ✅ `scripts/poster_and_verify.py` (Windows / macOS / Linux) |
+| 📱 **9:16 Reels / TikTok / Shorts safe zones** | Manual note | ✅ Built into `standalone-stage.html` & `poster_and_verify.py` |
+| 📐 **Multi-format batch export** | Single format | ✅ `--format all` (`16:9` · `9:16` · `1:1`) |
+| 💬 **Captions & platform share variants** | Manual | ✅ `--captions` (`.srt`/`.vtt`) + `--variants` (`X`, `LinkedIn`, `Discord`, `Shorts`, `PH`) |
+| ♿ **WCAG AA, `oklch()` & grounding QA** | Scattered | ✅ Dedicated `references/qa-and-accessibility.md` |
+
+---
+
+## 🚀 Install VYRO
+
+### 🟣 Claude Code
+```bash
+/plugin marketplace add chellamuthukumar001/VYRO
+/plugin install vyro@vyro
+```
+> Includes both **`/vyro`** and **`/vyro-slim`**.
+
+### 🟢 Codex CLI
 ```bash
 codex plugin marketplace add chellamuthukumar001/VYRO
 codex plugin add vyro@vyro
 ```
 
-*(Includes both `/vyro` and `/vyro-slim`.)*
-
-### Claude Code
-
-```bash
-/plugin marketplace add chellamuthukumar001/VYRO
-/plugin install vyro@vyro
-```
-
-*(Includes both `/vyro` and `/vyro-slim`.)*
-
-### Any other agent (Cursor, Codex, Copilot, Gemini CLI, opencode, etc.)
-
+### 🟡 Any Other Agent *(Cursor · Copilot · Gemini CLI · opencode)*
 ```bash
 npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro
 ```
-
-Add `-g` to install globally. For `/vyro-slim` only:
-
+Add `-g` to install globally. For **`/vyro-slim`** only:
 ```bash
 npx skills add https://github.com/chellamuthukumar001/VYRO --skill vyro-slim
 ```
 
-### Auto-discovery paths (built into this repo)
+### 🔵 Google Antigravity
+```bash
+# Global (macOS / Linux)
+git clone https://github.com/chellamuthukumar001/VYRO.git ~/.gemini/config/skills/vyro
 
-| Agent | How it discovers |
-|---|---|
-| **Google Antigravity** | `.agents/skills/vyro/` (project) or `~/.gemini/config/skills/vyro/` (global) |
-| **Claude Code** | `.claude/skills/vyro/` or `.claude-plugin/` marketplace |
-| **Codex CLI** | `.agents/skills/vyro/` or `.codex-plugin/` marketplace |
-| **opencode** | `.opencode/skills/vyro/` or `.agents/skills/vyro/` |
-| **Other agents** | See [`docs/other-agents.md`](docs/other-agents.md) |
-
-> **Windows users:** Git requires `git config core.symlinks true` (or `git clone -c core.symlinks=true`) and Developer Mode or Administrator privileges to materialize symlinks. Otherwise copy `skills/vyro/` (and optionally `skills/vyro-slim/`) manually into your agent's skill directory.
-
-## Capabilities
-
-| Capability | Standard Workflow | **VYRO** |
-|---|---|---|
-| Multi-agent plugin & marketplace layout | ✅ | ✅ Full parity (`.claude-plugin/`, `.codex-plugin/`, `.agents/`, `.claude/`, `.opencode/`) |
-| Hyperframes workflow & `/vyro-slim` mode | ✅ | ✅ Full parity (`skills/vyro/`, `skills/vyro-slim/`) |
-| Bundled music (5 Ende.app CC BY 4.0 tracks + 10 cue presets) | ✅ | ✅ All 16 files included |
-| Bundled SFX (260 Kenney/Keyboard files + `sfx-analysis.*`) | ✅ | ✅ All 262 files included |
-| Tone presets | 7 core | ✅ 7 core + 3 bonus (`editorial-tech`, `retro-terminal`, `kinetic-minimal`) |
-| Input sources | Local project | Local project, Live Website URL, GitHub Repo URL, `--focus` brief |
-| Standalone render engine with bundled audio | ❌ | ✅ `--engine standalone` (pure-function HTML stage + Playwright + FFmpeg + `audio_mixer.py`) |
-| Automated audio mixer + VO ducking + `-14 LUFS` mastering | ❌ | ✅ `scripts/audio_mixer.py` (auto `imageio_ffmpeg` fallback) |
-| Preflight environment checker | ❌ | ✅ `scripts/preflight_check.py` |
-| Run scaffolder & storyboard duration/reading-time validator | ❌ | ✅ `scripts/scaffold_run.py` |
-| Cross-platform frame-0 poster baker & `ffprobe` verifier | Manual | ✅ `scripts/poster_and_verify.py` (Windows/macOS/Linux) |
-| Vertical safe-zone guide overlay check (Reels/TikTok/Shorts) | Manual | ✅ Built into `templates/standalone-stage.html` & `poster_and_verify.py` |
-| Multi-format batch export (`--format all`) | Single format | ✅ Landscape (16:9), Vertical (9:16), Square (1:1) |
-| Captions (`.srt`/`.vtt` + optional burned-in) & `--variants` | Manual | ✅ Documented & templated |
-| WCAG contrast, `oklch()` conversion, PII & grounding QA guide | Scattered | ✅ `references/qa-and-accessibility.md` |
-
-## What's in this repo
-
-```text
-VYRO/
-├── skills/
-│   ├── vyro/                         # Main VYRO skill (SKILL.md, slim.md, assets/, references/, templates/, scripts/)
-│   └── vyro-slim/                    # Standalone single-file zero-asset /vyro-slim skill
-├── .agents/skills/
-│   ├── vyro        -> ../../skills/vyro       (Antigravity, Codex CLI, opencode)
-│   └── vyro-slim   -> ../../skills/vyro-slim
-├── .claude/skills/
-│   ├── vyro        -> ../../skills/vyro       (Claude Code)
-│   └── vyro-slim   -> ../../skills/vyro-slim
-├── .opencode/skills/
-│   ├── vyro        -> ../../skills/vyro       (opencode)
-│   └── vyro-slim   -> ../../skills/vyro-slim
-├── .claude-plugin/
-│   ├── marketplace.json              # Shared Claude Code & Codex marketplace catalog
-│   └── plugin.json                   # Claude Code plugin manifest
-├── .codex-plugin/
-│   └── plugin.json                   # Codex plugin manifest
-├── docs/
-│   └── other-agents.md               # Guide for other AI coding agents & Windows
-├── plugin.json                       # Portable Agent Plugins manifest
-├── README.md
-└── LICENSE
+# Global (Windows PowerShell)
+git clone https://github.com/chellamuthukumar001/VYRO.git "$HOME\.gemini\config\skills\vyro"
 ```
 
-## Usage
+### Auto-discovery paths built right in
 
+| Agent | Discovery Path |
+|---|---|
+| **Google Antigravity** | `.agents/skills/vyro/` (project) · `~/.gemini/config/skills/vyro/` (global) |
+| **Claude Code** | `.claude/skills/vyro/` · `.claude-plugin/` marketplace |
+| **Codex CLI** | `.agents/skills/vyro/` · `.codex-plugin/` marketplace |
+| **opencode** | `.opencode/skills/vyro/` · `.agents/skills/vyro/` |
+| **Other agents** | See [`docs/other-agents.md`](docs/other-agents.md) |
+
+> **Windows tip:** Git materializes symlinks only when `core.symlinks=true` with Developer Mode or Admin privileges. Otherwise copy `skills/vyro/` (and optionally `skills/vyro-slim/`) directly into your agent's skill folder.
+
+---
+
+## 🎬 Dual-Engine Workflow
+
+```mermaid
+flowchart LR
+    A["00 · Preflight<br/>preflight_check.py"] --> B["01 · Inspect<br/>Code / URL / Repo"]
+    B --> C["02 · Plan<br/>vyro-plan.md + Beat Cues"]
+    C --> D{"03 · Compose"}
+    D -->|"--engine hyperframes"| E["Engine A<br/>Hyperframes + Kokoro VO"]
+    D -->|"--engine standalone"| F["Engine B<br/>HTML Stage + Playwright<br/>+ audio_mixer.py (-14 LUFS)"]
+    E --> G["04 · Deliver<br/>Frame-0 Poster · ffprobe<br/>vyro.mp4 · share-copy.txt"]
+    F --> G
+
+    style A fill:#0d120a,stroke:#a8ff35,color:#f6f8f4,stroke-width:2px
+    style B fill:#0d120a,stroke:#00c2ff,color:#f6f8f4,stroke-width:2px
+    style C fill:#0d120a,stroke:#7c5cff,color:#f6f8f4,stroke-width:2px
+    style D fill:#a8ff35,stroke:#0d120a,color:#0d120a,stroke-width:2px
+    style E fill:#0d120a,stroke:#ff6b35,color:#f6f8f4,stroke-width:2px
+    style F fill:#0d120a,stroke:#ff3b81,color:#f6f8f4,stroke-width:2px
+    style G fill:#a8ff35,stroke:#0d120a,color:#0d120a,stroke-width:2px
+```
+
+### Example Invocations
 ```text
 /vyro
 /vyro https://example.com
@@ -110,34 +133,104 @@ VYRO/
 /vyro --voice --voice-name af_heart --focus "v2.0 launch"
 ```
 
-## Helper Script Commands
+---
+
+## 🎨 10 Tone Presets
+
+Try every tone live in the **[Interactive Tone Lab →](https://chellamuthukumar001.github.io/VYRO/#tonelab)**
+
+| Tone | Vibe | Pacing & Cuts | Default Music | Origin |
+|---|---|---|---|---|
+| 🟢 `default` | Playful, clean, postable | 4–5 scenes · soft staggered | `vol-1` | core |
+| ⚪ `polished` | Serious, elegant, restrained | 3–4 scenes · slow fades | `vol-12` | core |
+| 🟠 `yc-parody` | Deadpan startup launch | 4–5 scenes · hard cuts | `vol-9` | core |
+| 🔴 `chaotic` | **FAST, LOUD, ALL CAPS** | 6–8 scenes · flash/zoom cuts | `vol-10` | core |
+| ⚫ `deadpan` | Calm, dry, nothing is a joke | 3–4 scenes · long holds | `vol-12` *(quiet)* | core |
+| 🟣 `cinematic` | Trailer-scale, epic claims | 4–5 scenes · dramatic wipes | `vol-12` | core |
+| 🔵 `app-store` | Clean feature cards | 4–6 scenes · smooth slides | `vol-11` | core |
+| 🟡 `editorial-tech` | Magazine-grade grids & serif | 4–5 scenes · `clip-path` wipes | `vol-12` | **VYRO bonus** |
+| 💚 `retro-terminal` | Crisp monospace CLI + keystrokes | 4–6 scenes · instant snaps | `vol-10` | **VYRO bonus** |
+| ⚡ `kinetic-minimal` | One phrase per beat, zero clutter | 5–7 scenes · beat-locked cuts | `vol-1` | **VYRO bonus** |
+
+*(Freeform direction like `"fake Series A launch from 2016"` works too!)*
+
+---
+
+## 🎧 Bundled Audio & SFX Pack
+
+- **5 Music Tracks** — *Happy Beats / Business Moves* (Vol. 1, 9, 10, 11, 12) by Sascha Ende ([ende.app](https://ende.app/en), **CC BY 4.0**)
+- **10 Beat-Cue Presets** — Precomputed `beats[]` + `strongCues[]` JSON & Markdown guidance in `skills/vyro/assets/music/cues/`
+- **260 SFX Files** — `casino/` (51), `impact/` (109), `interface/` (20), `ui/` (48) from [Kenney](https://kenney.nl/) (**CC0**) + `keyboard/` (32 single keypress WAVs, **CC0**)
+- **HF-Risk Analysis** — `sfx-analysis.{json,md}` guides polished, non-fatiguing sound selection
+- **Custom Tracks Supported** — Analyze any audio file via `analyze_music_cues.py` or `npx hyperframes beats`
+
+---
+
+## 🛠️ `scripts/` Automation Toolkit
 
 ```bash
-# 1. Check installed tools & engines
+# 1. Check installed tools, engines & bundled assets
 python skills/vyro/scripts/preflight_check.py --skill-dir skills/vyro
 
-# 2. Scaffold a new VYRO run & copy selected music
+# 2. Scaffold a timestamped run dir & copy selected music/cues
 python skills/vyro/scripts/scaffold_run.py --project . --music vol-1 --tone default --format landscape
 
-# 3. Validate a completed vyro-plan.md
+# 3. Validate vyro-plan.md durations & reading-time floors
 python skills/vyro/scripts/scaffold_run.py --validate-plan vyro-output/vyro-plan.md
 
-# 4. Analyze cues for any custom audio track
+# 4. Detect beats & strong cues on any custom track
 uv run --project skills/vyro/scripts python skills/vyro/scripts/analyze_music_cues.py track.mp3 \
   --output-json cues.json --output-md cues.md
 
-# 5. Standalone audio mix (music + timed SFX + optional VO ducking + -14 LUFS)
+# 5. Standalone audio mix (music + timed SFX + VO ducking + -14 LUFS)
 python skills/vyro/scripts/audio_mixer.py --timeline sfx-timeline.json --output master-audio.wav
 
-# 6. Extract poster, bake as frame 0, and verify rendered MP4
+# 6. Extract poster, bake frame 0 atomically & verify MP4 with ffprobe
 python skills/vyro/scripts/poster_and_verify.py --video vyro-output/vyro.mp4 \
   --poster-time 3.2 --expected-duration 20 --fps 30
+
+# 7. Run integrity & regression tests (7/7 passing)
+python -m unittest discover -s skills/vyro/scripts/tests -p "test_advanced_scripts.py" -v
 ```
 
-## Credits & Licensing
+---
 
-- **Skill code & templates:** MIT License. Based on [`latent-spaces/brag`](https://github.com/latent-spaces/brag) (Copyright © 2026 Shunit Haviv Hakimi), extended and maintained as **VYRO**.
+## 📁 Repository Structure
+
+```text
+VYRO/
+├── skills/
+│   ├── vyro/                         # Main VYRO skill (SKILL.md, slim.md, assets/, references/, templates/, scripts/)
+│   └── vyro-slim/                    # Standalone single-file zero-asset /vyro-slim skill
+├── .agents/skills/{vyro,vyro-slim}   # Symlinks -> ../../skills/* (Antigravity, Codex CLI, opencode)
+├── .claude/skills/{vyro,vyro-slim}   # Symlinks -> ../../skills/* (Claude Code)
+├── .opencode/skills/{vyro,vyro-slim} # Symlinks -> ../../skills/* (opencode)
+├── .claude-plugin/                   # Claude Code & shared marketplace manifests
+├── .codex-plugin/                    # Codex plugin manifest
+├── docs/                             # Live GitHub Pages site (https://chellamuthukumar001.github.io/VYRO/)
+├── plugin.json                       # Portable Agent Plugins manifest
+├── README.md
+└── LICENSE
+```
+
+---
+
+## 📜 Credits & Licensing
+
+- **Skill code & templates:** [MIT License](LICENSE). Based on [`latent-spaces/brag`](https://github.com/latent-spaces/brag) (Copyright © 2026 Shunit Haviv Hakimi), extended and maintained as **VYRO**.
 - **Music:** "Happy Beats / Business Moves" (Vol. 1, 9, 10, 11, 12) by Sascha Ende ([ende.app](https://ende.app/en)), licensed under [CC BY 4.0](https://ende.app/en/standard-license). Not covered by the MIT license. Credit: `"Music: Sascha Ende, ende.app (CC BY 4.0)"`.
 - **SFX (`casino/`, `impact/`, `interface/`, `ui/`):** [Kenney](https://kenney.nl/) (CC0 public domain).
 - **SFX (`keyboard/`):** [Keyboard Soundpack #1](https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes) by `unicae_games` (CC0 public domain).
 - **Optional render engine:** [Hyperframes](https://hyperframes.heygen.com/).
+
+<div align="center">
+
+<br />
+
+[![Star VYRO](https://img.shields.io/github/stars/chellamuthukumar001/VYRO?style=for-the-badge&logo=github&color=a8ff35&labelColor=0d120a)](https://github.com/chellamuthukumar001/VYRO)
+
+<br />
+
+**[🌐 Visit the VYRO Live Site](https://chellamuthukumar001.github.io/VYRO/)**
+
+</div>
