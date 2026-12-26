@@ -1,0 +1,15 @@
+{
+  "name": "vyro",
+  "description": "You built it. Now launch it with VYRO. Turn any project, live website, or repo into a short, polished, beat-synced launch video with one command.",
+  "owner": {
+    "name": "P. Chella Muthu Kumar",
+    "url": "https://github.com/chellamuthukumar001"
+  },
+  "plugins": [
+    {
+      "name": "vyro",
+      "source": "./",
+      "description": "Turn any project directory, live website URL, or GitHub repo into a short, polished, shareable launch video. Ships /vyro (dual-engine: Hyperframes + Standalone Chromium/FFmpeg) and /vyro-slim."
+    }
+  ]
+}

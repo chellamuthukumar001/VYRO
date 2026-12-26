@@ -23,12 +23,23 @@ import scaffold_run
 
 class SkillIntegrityTest(unittest.TestCase):
     def test_required_files_exist(self):
-        required = [
-            "SKILL.md",
-            "slim.md",
+        repo_root = SKILL_DIR.parents[1]
+        repo_required = [
             "README.md",
             "plugin.json",
             "LICENSE",
+            ".claude-plugin/marketplace.json",
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+            "docs/other-agents.md",
+            "skills/vyro-slim/SKILL.md",
+        ]
+        for rel in repo_required:
+            self.assertTrue((repo_root / rel).exists(), f"Missing repo file: {rel}")
+
+        required = [
+            "SKILL.md",
+            "slim.md",
             "references/step-1-inspect.md",
             "references/step-2-plan.md",
             "references/step-3-compose.md",
@@ -53,8 +64,17 @@ class SkillIntegrityTest(unittest.TestCase):
             self.assertTrue((SKILL_DIR / rel).exists(), f"Missing required file: {rel}")
 
     def test_manifests_and_templates_parse(self):
-        plugin = json.loads((SKILL_DIR / "plugin.json").read_text(encoding="utf-8"))
+        repo_root = SKILL_DIR.parents[1]
+        plugin = json.loads((repo_root / "plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["name"], "vyro")
+
+        for mf in [
+            ".claude-plugin/marketplace.json",
+            ".claude-plugin/plugin.json",
+            ".codex-plugin/plugin.json",
+        ]:
+            data = json.loads((repo_root / mf).read_text(encoding="utf-8"))
+            self.assertEqual(data["name"], "vyro")
 
         tpl = json.loads((SKILL_DIR / "templates" / "sfx-timeline.template.json").read_text(encoding="utf-8"))
         self.assertIn("music", tpl)

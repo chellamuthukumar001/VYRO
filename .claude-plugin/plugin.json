@@ -1,0 +1,21 @@
+{
+  "name": "vyro",
+  "description": "Turn any project directory, live website URL, or GitHub repo into a short, polished, shareable launch video. Ships /vyro (Hyperframes + Standalone audio-mastered engine) and /vyro-slim.",
+  "version": "1.0.0",
+  "author": {
+    "name": "P. Chella Muthu Kumar"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/chellamuthukumar001/VYRO",
+  "repository": "https://github.com/chellamuthukumar001/VYRO",
+  "keywords": [
+    "vyro",
+    "video",
+    "launch-video",
+    "hyperframes",
+    "vyro-slim",
+    "ffmpeg",
+    "beat-sync",
+    "skill"
+  ]
+}

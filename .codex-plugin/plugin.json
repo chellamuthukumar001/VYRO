@@ -1,0 +1,37 @@
+{
+  "name": "vyro",
+  "version": "1.0.0",
+  "description": "Turn any project directory, live website URL, or GitHub repo into a short, polished, shareable launch video. Ships /vyro (Hyperframes + Standalone audio-mastered engine) and /vyro-slim.",
+  "author": {
+    "name": "P. Chella Muthu Kumar",
+    "url": "https://github.com/chellamuthukumar001"
+  },
+  "homepage": "https://github.com/chellamuthukumar001/VYRO",
+  "repository": "https://github.com/chellamuthukumar001/VYRO",
+  "license": "MIT",
+  "keywords": [
+    "vyro",
+    "video",
+    "launch-video",
+    "hyperframes",
+    "vyro-slim",
+    "ffmpeg",
+    "beat-sync",
+    "skill"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "VYRO",
+    "shortDescription": "Turn your project or site into a polished launch video.",
+    "longDescription": "Create a short, shareable launch video from any project directory, live website URL, or GitHub repo — complete with tailored story, beat-synced music, sound effects, optional voiceover, captions, multi-format export, poster frame baking, and share copy. Includes /vyro-slim for a zero-asset single-file workflow.",
+    "developerName": "chellamuthukumar001",
+    "category": "Productivity",
+    "capabilities": ["Read", "Write", "Execute"],
+    "websiteURL": "https://github.com/chellamuthukumar001/VYRO",
+    "defaultPrompt": [
+      "Turn this project into a launch video with VYRO.",
+      "/vyro --tone chaotic",
+      "Make a polished vertical launch video for this website."
+    ]
+  }
+}
